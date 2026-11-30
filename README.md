@@ -47,6 +47,8 @@ Jede App braucht einen festen Signaturschlüssel, sonst scheitern spätere Updat
 
 Die Webseite fragt nicht bei jedem Besuch die GitHub-API ab (die erlaubt ohne Anmeldung nur 60 Abfragen pro Stunde und Netz).
 Stattdessen legt der Workflow `.github/workflows/app-liste.yml` bei jeder Änderung unter `apps/` die Datei `apps.json` neu an.
+Für jede APK trägt er dabei die SHA-256-Prüfsumme und den Fingerabdruck des Signaturzertifikats ein (Skript `.github/app-liste.py`);
+die Webseite zeigt beides unter „Datei prüfen“ an. Bekannte APKs werden nicht neu berechnet.
 Das passiert von selbst, auch beim Veröffentlichen aus den App-Repos. Die Datei nicht von Hand bearbeiten.
 
 Fehlt `apps.json` oder lässt sie sich nicht laden, fragt die Seite ersatzweise die GitHub-API.

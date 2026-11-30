@@ -31,6 +31,12 @@
   }
   const mobil = navigator.connection?.type === 'cellular';
 
+  // Prüfsumme und Signatur (stehen in apps.json, der Workflow trägt sie selbst ein)
+  const pruefen = d => d && d.h ? `<details class="pruefen"><summary>Datei prüfen</summary>
+    <p>SHA-256-Prüfsumme der Datei:<br><code>${esc(d.h)}</code></p>
+    ${d.z ? `<p>Fingerabdruck der Signatur (SHA-256):<br><code>${esc(d.z)}</code></p>` : ''}
+    <p><a href="/anleitung.html#pruefen">Wozu das gut ist und wie du prüfst</a></p></details>` : '';
+
   // Dateiliste (gleicher Zwischenspeicher wie die Startseite)
   let baum;
   try {
@@ -75,6 +81,7 @@
               <a class="pc-laden" href="${link}" download>Datei trotzdem hier am PC laden</a></div></div>`
           : `<a class="laden" href="${link}" download>${esc(name)} herunterladen</a><a href="/anleitung.html">So installierst du ${istStore ? 'ihn' : 'sie'}</a>`}
         ${apple ? '' : zuAlt + netz}
+        ${pruefen(apk)}
       </div>`;
     if (apple) haupt.insertAdjacentHTML('beforebegin', '<p class="kasten apple-hinweis">Meine Apps gibt es nur für Android. Auf iPhone und iPad lassen sie sich leider nicht installieren.</p>');
   }

@@ -53,6 +53,16 @@
   <h2>5. Weitere Apps</h2>
   <p>Öffne den RuToSo-AppStore. Er zeigt alle verfügbaren Apps, installiert sie auf Tippen und meldet einmal am Tag neue Versionen. Vor jedem Update fragt er nach. Eine Anmeldung ist nicht nötig. Beim ersten Installieren aus dem AppStore fragt Android noch einmal nach der Erlaubnis, diesmal für den AppStore selbst.</p>
 
+  <h2 id="pruefen">Ist das sicher?</h2>
+  <p>Android warnt bei jeder App, die nicht aus dem Play Store kommt, weil es nicht weiß, woher die Datei stammt. Das heißt nicht, dass etwas mit der App nicht stimmt, aber es lohnt sich, auf die Herkunft zu achten:</p>
+  <ul>
+    <li>Lade RuToSo-Apps nur hier auf apps.rutoso.de oder über den RuToSo-AppStore, nicht von anderen Seiten und nicht aus weitergeleiteten Nachrichten.</li>
+    <li>Jede App ist mit meinem eigenen Schlüssel signiert. Android installiert ein Update nur, wenn es mit demselben Schlüssel signiert ist. Eine gefälschte Version kann eine installierte App also nicht ersetzen.</li>
+    <li>Unter jeder App steht bei „Datei prüfen“ die SHA-256-Prüfsumme. Stimmt sie mit der heruntergeladenen Datei überein, ist die Datei unverändert. Am PC prüfst du das unter Windows in der PowerShell mit <code>Get-FileHash Datei.apk</code>, auf Mac und Linux mit <code>shasum -a 256 Datei.apk</code>.</li>
+    <li>Dort steht auch der Fingerabdruck der Signatur. Wer die Android-Entwicklerwerkzeuge hat, kann ihn mit <code>apksigner verify --print-certs Datei.apk</code> vergleichen (Zeile „SHA-256 digest“, dort klein geschrieben und ohne Doppelpunkte).</li>
+  </ul>
+  <p>Prüfsumme und Fingerabdruck trägt ein Workflow bei jeder neuen Version selbst ein.</p>
+
   <section class="teil" id="eigenes-repo">
   <h2>Eigenes Repo verbinden</h2>
   <p>Der AppStore kann neben apps.rutoso.de weitere Repos auf GitHub anzeigen, zum Beispiel mit Apps, die nur deine Familie sehen soll. Deren Apps erscheinen dann zusammen mit den öffentlichen. Ein kostenloses GitHub-Konto reicht.</p>

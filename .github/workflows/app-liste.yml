@@ -1,4 +1,5 @@
-# Legt bei jeder Änderung unter apps/ die Datei apps.json neu an.
+# Legt bei jeder Änderung unter apps/ die Datei apps.json neu an,
+# mit SHA-256-Prüfsumme und Signatur-Fingerabdruck für jede APK.
 # Die Webseite liest die App-Liste dann aus dieser Datei statt bei jedem Besuch die GitHub-API zu fragen
 # (die erlaubt ohne Anmeldung nur 60 Abfragen pro Stunde und Netz).
 name: App-Liste aktualisieren
@@ -6,7 +7,7 @@ name: App-Liste aktualisieren
 on:
   push:
     branches: [main]
-    paths: ['apps/**']
+    paths: ['apps/**', '.github/app-liste.py', '.github/workflows/app-liste.yml']
   workflow_dispatch:
 
 permissions:
@@ -24,24 +25,8 @@ jobs:
         with:
           ref: main
 
-      - name: apps.json erzeugen
-        run: |
-          python3 - <<'PY'
-          import json, subprocess
-          roh = subprocess.run(['git', 'ls-tree', '-r', '-l', '-z', 'HEAD', 'apps/'],
-                               capture_output=True, check=True).stdout.decode('utf-8')
-          dateien = []
-          for zeile in filter(None, roh.split('\0')):
-              info, pfad = zeile.split('\t', 1)
-              art, groesse = info.split()[1], info.split()[3]
-              if art == 'blob':
-                  dateien.append({'p': pfad, 's': int(groesse) if groesse.isdigit() else 0})
-          dateien.sort(key=lambda d: d['p'])
-          with open('apps.json', 'w', encoding='utf-8') as f:
-              json.dump({'dateien': dateien}, f, ensure_ascii=False, separators=(',', ':'))
-              f.write('\n')
-          print(len(dateien), 'Dateien')
-          PY
+      - name: apps.json erzeugen (mit Prüfsummen und Signatur)
+        run: python3 .github/app-liste.py
 
       - name: Speichern, falls sich etwas geändert hat
         run: |

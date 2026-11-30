@@ -44,6 +44,12 @@
     return html ? `<details><summary>Neuigkeiten</summary><pre>${html}</pre></details>` : '';
   };
 
+  // Prüfsumme und Signatur (stehen in apps.json, der Workflow trägt sie selbst ein)
+  const pruefen = d => d && d.h ? `<details class="pruefen"><summary>Datei prüfen</summary>
+    <p>SHA-256-Prüfsumme der Datei:<br><code>${esc(d.h)}</code></p>
+    ${d.z ? `<p>Fingerabdruck der Signatur (SHA-256):<br><code>${esc(d.z)}</code></p>` : ''}
+    <p><a href="/anleitung.html#pruefen">Wozu das gut ist und wie du prüfst</a></p></details>` : '';
+
   // ---------- Dateiliste ----------
   async function baum() {
     const key = 'rutoso-baum';
@@ -75,7 +81,7 @@
     const teile = f.p.slice(BASE.length + 1).split('/');
     const name = teile.pop(), ordner = teile.join('/');
     if (!inOrdner.has(ordner)) inOrdner.set(ordner, []);
-    inOrdner.get(ordner).push({name, pfad: f.p, groesse: f.s});
+    inOrdner.get(ordner).push({name, pfad: f.p, groesse: f.s, h: f.h, z: f.z});
     for (let i = 0; i < teile.length; i++) {
       const eltern = teile.slice(0, i).join('/'), kind = teile.slice(0, i + 1).join('/');
       if (!unter.has(eltern)) unter.set(eltern, new Set());
@@ -132,7 +138,7 @@
         ${apple || pc ? '' : '<a href="anleitung.html">So installierst du ihn</a>'}
         ${apple ? '' : zuAlt(min) + netz(store.apk.groesse)}
       </div>
-      <div style="grid-column:1/-1">${neu(n)}</div>`;
+      <div style="grid-column:1/-1">${pruefen(store.apk)}${neu(n)}</div>`;
   } else {
     haupt.innerHTML = '<p class="hinweis">Der AppStore wird gerade vorbereitet. Schau bald wieder vorbei.</p>';
   }
@@ -157,7 +163,7 @@
       gruppe = g;
       const [b, n, min] = texte[i];
       html += `<article class="zeile">${bild(a.icon)}
-        <div class="zeile-text"><h3>${a.seiteUrl ? `<a href="${esc(a.seiteUrl)}">${esc(a.name)}</a>` : esc(a.name)} <span class="version">${esc(a.apk.v.join('.'))}</span></h3>${b ? `<p>${esc(b)}</p>` : ''}${apple ? '' : zuAlt(min) + netz(a.apk.groesse)}${neu(n)}</div>
+        <div class="zeile-text"><h3>${a.seiteUrl ? `<a href="${esc(a.seiteUrl)}">${esc(a.name)}</a>` : esc(a.name)} <span class="version">${esc(a.apk.v.join('.'))}</span></h3>${b ? `<p>${esc(b)}</p>` : ''}${apple ? '' : zuAlt(min) + netz(a.apk.groesse)}${neu(n)}${pruefen(a.apk)}</div>
         ${apple ? nurAndroid : `<a class="laden" href="${esc(url(a.apk.pfad))}" download aria-label="${esc(a.name)} herunterladen">Laden</a>`}
       </article>`;
     });
