@@ -84,11 +84,11 @@ def pruefen(vorher, nachher):
 
 def main():
     alt = {}
-    vorher = []
+    alte_liste = []
     try:
         with open('apps.json', encoding='utf-8') as f:
-            vorher = json.load(f).get('dateien', [])
-            alt = {d['p']: d for d in vorher if d.get('o')}
+            alte_liste = json.load(f).get('dateien', [])
+            alt = {d['p']: d for d in alte_liste if d.get('o')}
     except (OSError, ValueError):
         pass
     roh = subprocess.run(['git', 'ls-tree', '-r', '-l', '-z', 'HEAD', 'apps/'],
@@ -113,7 +113,7 @@ def main():
         json.dump({'dateien': dateien}, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
     print(len(dateien), 'Dateien,', sum(1 for d in dateien if d.get('z')), 'APKs mit Signatur')
-    probleme = pruefen(vorher, dateien) if vorher else []
+    probleme = pruefen(alte_liste, dateien) if alte_liste else []
     if probleme:
         with open(os.environ.get('RUNNER_TEMP', '/tmp') + '/upload-pruefung.md', 'w', encoding='utf-8') as f:
             f.write('Beim letzten Hochladen ist dem Upload-Schutz etwas aufgefallen:\n\n')
