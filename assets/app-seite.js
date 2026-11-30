@@ -63,7 +63,11 @@
   const bilder = hier.filter(f => /\/bilder\/[^/]+\.(png|jpe?g|webp)$/i.test(f.p)).sort((a, b) => a.p.localeCompare(b.p, 'de'));
 
   const [besch, neu, min] = await Promise.all([text(datei('beschreibung.txt')), text(datei('neuigkeiten.txt')), text(datei('android.txt'))]);
-  $('kurz').textContent = besch || 'Eine Android-App aus der RuToSo-Werkstatt.';
+  // Oben im Kopf nur der erste Satz, der ganze Text steht dann in der Karte darunter
+  const ersterSatz = t => { const m = t.match(/^[\s\S]*?[^\s.]{2,}[.!?](?=\s+[A-ZÄÖÜ„"])/); return m ? m[0] : t; };
+  const kurz = besch ? ersterSatz(besch) : '';
+  const lang = besch && kurz.length < besch.length ? besch.slice(kurz.length).trim() : '';
+  $('kurz').textContent = kurz || 'Eine Android-App aus der RuToSo-Werkstatt.';
 
   if (!apk) { haupt.innerHTML = '<p class="hinweis">Diese App ist gerade nicht zum Herunterladen verfügbar.</p>'; }
   else {
@@ -74,6 +78,7 @@
     const icon = datei('icon.png');
     haupt.innerHTML = `<img src="${icon ? esc(url(icon)) : '/assets/icon-192.png'}" alt="" onerror="this.onerror=null;this.src='/assets/icon-192.png'">
       <div><h2>${esc(name)}</h2><p>Version ${esc(apk.v.join('.'))}${apk.s ? ' · ' + mb(apk.s) : ''} · für Android</p></div>
+      ${lang ? `<p class="beschreibung">${esc(lang)}</p>` : ''}
       <div class="haupt-aktion">
         ${apple ? '<span class="laden aus" aria-disabled="true">Nur für Android</span>'
           : pc ? `<div class="qr-feld"><img class="qr" src="/assets/qr-apps.svg" alt="QR-Code zu apps.rutoso.de">
