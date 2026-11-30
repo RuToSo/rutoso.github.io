@@ -113,7 +113,7 @@ details pre{white-space:pre-wrap;font:inherit;margin:.5rem 0 0;color:var(--text)
 .qr-feld p{margin:.25rem 0 .5rem;max-width:26rem}
 .pc-laden{font-size:.9rem}
 .warnung,.netz-hinweis{margin:.35rem 0 0;font-size:.9rem;border-left:3px solid var(--gelb);padding-left:.6rem}
-.haupt-aktion .warnung,.haupt-aktion .netz-hinweis{flex-basis:100%;margin:0}
+.haupt-aktion .warnung,.haupt-aktion .netz-hinweis,.haupt-aktion .pruefen{flex-basis:100%;margin:0}
 .warnung{color:#B42318}
 /* Seite einer einzelnen App */
 .app-seite h2{font-size:1.25rem;margin:0 0 .8rem}
