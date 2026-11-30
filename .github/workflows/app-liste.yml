@@ -2,6 +2,8 @@
 # mit SHA-256-Prüfsumme und Signatur-Fingerabdruck für jede APK.
 # Die Webseite liest die App-Liste dann aus dieser Datei statt bei jedem Besuch die GitHub-API zu fragen
 # (die erlaubt ohne Anmeldung nur 60 Abfragen pro Stunde und Netz).
+# Upload-Schutz: Hat eine neue APK keine höhere Versionsnummer oder einen anderen Signaturschlüssel,
+# legt der Workflow ein Issue an und wird rot. Die Apps selbst werden dabei nicht verändert.
 name: App-Liste aktualisieren
 
 on:
@@ -12,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: app-liste
@@ -39,4 +42,14 @@ jobs:
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep 5
           done
+          exit 1
+
+      - name: Upload-Schutz
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f="$RUNNER_TEMP/upload-pruefung.md"
+          if [ ! -f "$f" ]; then echo "Alles in Ordnung"; exit 0; fi
+          gh issue create --title "Upload-Schutz: Bitte die neue App-Version prüfen" --body-file "$f"
           exit 1

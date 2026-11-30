@@ -85,9 +85,18 @@
               <div><strong>Mit dem Handy scannen</strong><p>Die App ist für Android-Handys. Scanne den Code mit der Kamera, dann öffnet sich apps.rutoso.de auf deinem Handy.</p>
               <a class="pc-laden" href="${link}" download>Datei trotzdem hier am PC laden</a></div></div>`
           : `<a class="laden" href="${link}" download>${esc(name)} herunterladen</a><a href="/anleitung.html">So installierst du ${istStore ? 'ihn' : 'sie'}</a>`}
+        <button class="teilen" type="button" id="teilen">Teilen</button>
         ${apple ? '' : zuAlt + netz}
         ${pruefen(apk)}
       </div>`;
+    const tk = $('teilen');
+    tk.onclick = async () => {
+      const daten = {title: name + ' – RuToSo-Apps', text: kurz || name, url: location.href.split('#')[0]};
+      try {
+        if (navigator.share) { await navigator.share(daten); return; }
+        await navigator.clipboard.writeText(daten.url); tk.textContent = '✓ Link kopiert';
+      } catch (e) { if (e && e.name !== 'AbortError') tk.textContent = 'Link: ' + daten.url; }
+    };
     if (apple) haupt.insertAdjacentHTML('beforebegin', '<p class="kasten apple-hinweis">Meine Apps gibt es nur für Android. Auf iPhone und iPad lassen sie sich leider nicht installieren.</p>');
   }
 

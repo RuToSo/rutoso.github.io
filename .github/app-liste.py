@@ -1,7 +1,7 @@
 """Legt apps.json an: alle Dateien unter apps/ mit Größe,
 für APKs zusätzlich SHA-256-Prüfsumme und Fingerabdruck des Signaturzertifikats.
 Läuft im Workflow app-liste.yml. Werte bekannter APKs werden aus der alten apps.json übernommen."""
-import hashlib, json, os, struct, subprocess
+import hashlib, json, os, re, struct, subprocess
 
 V2, V3, V31 = 0x7109871a, 0xf05368c0, 0x1b93ad61
 
@@ -44,11 +44,51 @@ def zertifikat(pfad):
     return None
 
 
+VERSION = re.compile(r'^(.+?)[-_ ]v?(\d+(?:\.\d+)*)\.apk$', re.I)
+
+
+def neueste(eintraege):
+    """je App-Ordner die APK mit der höchsten Versionsnummer"""
+    beste = {}
+    for d in eintraege:
+        ordner, name = os.path.split(d['p'])
+        m = VERSION.match(name)
+        if not m:
+            continue
+        v = tuple(int(x) for x in m.group(2).split('.'))
+        if ordner not in beste or v > beste[ordner][0]:
+            beste[ordner] = (v, d)
+    return beste
+
+
+def pruefen(vorher, nachher):
+    """Upload-Schutz: neue APK braucht höhere Version und denselben Signaturschlüssel"""
+    probleme = []
+    alt, neu = neueste(vorher), neueste(nachher)
+    for ordner, (v, d) in neu.items():
+        if ordner not in alt:
+            continue
+        va, da = alt[ordner]
+        app = os.path.basename(ordner)
+        if d['p'] == da['p'] and d.get('o') == da.get('o'):
+            continue
+        punkt = lambda t: '.'.join(map(str, t))
+        if v < va:
+            probleme.append(f'**{app}:** Die neueste Datei ist jetzt `{os.path.basename(d["p"])}`, vorher war es `{os.path.basename(da["p"])}`. Die Versionsnummer ist gesunken – Handys mit {punkt(va)} bekommen das nicht als Update.')
+        elif v == va:
+            probleme.append(f'**{app}:** `{os.path.basename(d["p"])}` wurde mit derselben Versionsnummer {punkt(v)} ersetzt. Handys, die {punkt(v)} schon haben, bekommen die neue Datei nicht. Bitte die Versionsnummer hochsetzen.')
+        if d.get('z') and da.get('z') and d['z'] != da['z']:
+            probleme.append(f'**{app}:** `{os.path.basename(d["p"])}` ist mit einem anderen Schlüssel signiert als die Version davor. Android lehnt das Update auf installierten Handys ab.\n  - vorher: `{da["z"]}`\n  - jetzt: `{d["z"]}`')
+    return probleme
+
+
 def main():
     alt = {}
+    vorher = []
     try:
         with open('apps.json', encoding='utf-8') as f:
-            alt = {d['p']: d for d in json.load(f).get('dateien', []) if d.get('o')}
+            vorher = json.load(f).get('dateien', [])
+            alt = {d['p']: d for d in vorher if d.get('o')}
     except (OSError, ValueError):
         pass
     roh = subprocess.run(['git', 'ls-tree', '-r', '-l', '-z', 'HEAD', 'apps/'],
@@ -73,6 +113,13 @@ def main():
         json.dump({'dateien': dateien}, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
     print(len(dateien), 'Dateien,', sum(1 for d in dateien if d.get('z')), 'APKs mit Signatur')
+    probleme = pruefen(vorher, dateien) if vorher else []
+    if probleme:
+        with open(os.environ.get('RUNNER_TEMP', '/tmp') + '/upload-pruefung.md', 'w', encoding='utf-8') as f:
+            f.write('Beim letzten Hochladen ist dem Upload-Schutz etwas aufgefallen:\n\n')
+            f.write('\n'.join('- ' + p for p in probleme))
+            f.write('\n\nDie App-Liste wurde trotzdem aktualisiert. Bitte prüfen und eine korrigierte Version hochladen.\n')
+        print('\n'.join(probleme))
 
 
 if __name__ == '__main__':
