@@ -48,9 +48,14 @@
   async function baum() {
     const key = 'rutoso-baum';
     try { const c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 5 * 60e3) return c.d; } catch {}
-    const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`, {headers: {Accept: 'application/vnd.github+json'}});
-    if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'limit' : 'fehler');
-    const d = (await r.json()).tree.filter(e => e.type === 'blob' && e.path.startsWith(BASE + '/')).map(e => ({p: e.path, s: e.size || 0}));
+    // Zuerst die feste Liste apps.json (legt der Workflow bei jedem Push an), die GitHub-API nur als Notlösung
+    let d = null;
+    try { const j = await fetch('/apps.json', {cache: 'no-cache'}); if (j.ok) d = (await j.json()).dateien; } catch {}
+    if (!Array.isArray(d)) {
+      const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`, {headers: {Accept: 'application/vnd.github+json'}});
+      if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'limit' : 'fehler');
+      d = (await r.json()).tree.filter(e => e.type === 'blob' && e.path.startsWith(BASE + '/')).map(e => ({p: e.path, s: e.size || 0}));
+    }
     try { sessionStorage.setItem(key, JSON.stringify({t: Date.now(), d})); } catch {}
     return d;
   }

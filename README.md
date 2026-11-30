@@ -8,14 +8,16 @@ Es gibt keine Liste zum Pflegen: Webseite und AppStore lesen direkt die Ordner u
 ```
 apps/
 ├── AppStore/                 ← der AppStore selbst (oben auf der Seite groß, aktualisiert sich hieraus)
-│   ├── RuToSo-AppStore-2.0.0.apk
+│   ├── RuToSo-AppStore-2.1.1.apk
 │   ├── icon.png
 │   ├── beschreibung.txt
 │   ├── neuigkeiten.txt
-│   └── package.txt           (de.rutoso.appstore2 – nicht ändern)
+│   ├── package.txt           (de.rutoso.appstore2 – nicht ändern)
+│   └── index.html            (App-Seite)
 ├── Main/                     ← Startseite
-│   └── DocuVault/
-│       ├── DocuVault-1.2.0.apk
+│   ├── Norrsken/
+│   └── Tidkoll/
+│       ├── Tidkoll-1.0.0.apk
 │       ├── icon.png              (optional)
 │       ├── package.txt           (optional, empfohlen)
 │       ├── beschreibung.txt      (optional)
@@ -23,7 +25,7 @@ apps/
 │       ├── mindestversion.txt    (optional, Pflicht-Update)
 │       ├── android.txt           (optional, z. B. 8.0 – ältere Android-Versionen bekommen einen Hinweis)
 │       ├── bilder/               (optional, erscheinen auf der App-Seite)
-│       └── index.html            (App-Seite, aus einem anderen App-Ordner kopieren – Inhalt kommt automatisch)
+│       └── index.html            (optional, eigene App-Seite – aus einem anderen App-Ordner kopieren)
 ├── 1 Zuhause/                ← Bereich (Tab), Zahl vorn = Reihenfolge
 │   └── 1 Hemstyr/
 └── Seite 2/                  ← zweite Seite, darin derselbe Aufbau
@@ -37,9 +39,18 @@ apps/
 ## Neue Version veröffentlichen
 
 APK mit Versionsnummer in den App-Ordner legen und `neuigkeiten.txt` ergänzen. Fertig.
-Ältere APKs nach ein paar Versionen löschen (siehe ANLEITUNG, „Repo klein halten“).
+Ältere APKs nach ein paar Versionen löschen (siehe [Anleitung](anleitung.html)), damit das Repo klein bleibt.
 
 Jede App braucht einen festen Signaturschlüssel, sonst scheitern spätere Updates.
+
+## App-Liste (apps.json)
+
+Die Webseite fragt nicht bei jedem Besuch die GitHub-API ab (die erlaubt ohne Anmeldung nur 60 Abfragen pro Stunde und Netz).
+Stattdessen legt der Workflow `.github/workflows/app-liste.yml` bei jeder Änderung unter `apps/` die Datei `apps.json` neu an.
+Das passiert von selbst, auch beim Veröffentlichen aus den App-Repos. Die Datei nicht von Hand bearbeiten.
+
+Fehlt `apps.json` oder lässt sie sich nicht laden, fragt die Seite ersatzweise die GitHub-API.
+Von Hand neu erzeugen: im Reiter **Actions** „App-Liste aktualisieren“ → **Run workflow**.
 
 ## App-Seite
 

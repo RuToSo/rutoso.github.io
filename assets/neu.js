@@ -14,9 +14,13 @@
     const c = JSON.parse(sessionStorage.getItem(key) || 'null');
     if (c && Date.now() - c.t < 5 * 60e3) baum = c.d;
     else {
-      const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`);
-      if (!r.ok) throw new Error();
-      baum = (await r.json()).tree.filter(e => e.type === 'blob' && e.path.startsWith(BASE + '/')).map(e => ({p: e.path, s: e.size || 0}));
+      // Zuerst die feste Liste apps.json, die GitHub-API nur als Notlösung
+      try { const j = await fetch('/apps.json', {cache: 'no-cache'}); if (j.ok) baum = (await j.json()).dateien; } catch {}
+      if (!Array.isArray(baum)) {
+        const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`);
+        if (!r.ok) throw new Error();
+        baum = (await r.json()).tree.filter(e => e.type === 'blob' && e.path.startsWith(BASE + '/')).map(e => ({p: e.path, s: e.size || 0}));
+      }
       try { sessionStorage.setItem(key, JSON.stringify({t: Date.now(), d: baum})); } catch {}
     }
   } catch { liste.innerHTML = '<p class="hinweis">Die Neuigkeiten ließen sich gerade nicht laden. Bitte später neu laden.</p>'; return; }
