@@ -8,7 +8,7 @@
 <meta name="description" content="Kleine Android-Apps aus eigener Werkstatt und der RuToSo-AppStore zum Herunterladen. Kostenlos, ohne Werbung, ohne Konto.">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 <header class="kopf"><a class="zur-hauptseite" href="https://rutoso.de">← rutoso.de</a><div class="kopf-inhalt">
@@ -31,6 +31,7 @@
   <a href="index.html">Apps</a>
   <a href="neu.html">Neuigkeiten</a>
   <a href="anleitung.html">Anleitung</a>
+  <a href="windows.html">Für Windows</a>
   <a href="impressum.html">Impressum</a>
   <a href="datenschutz.html">Datenschutz</a>
   <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
@@ -54,6 +55,16 @@
   <p><a href="anleitung.html">Ausführliche Anleitung</a></p>
   <button type="button" class="schliessen laden">Verstanden</button>
 </dialog>
-<script src="assets/app.js?v=6"></script>
+<dialog id="winhilfe" class="hilfe" aria-labelledby="winhilfe-titel">
+  <h2 id="winhilfe-titel">So geht es weiter mit dem AppStore für Windows</h2>
+  <ol>
+    <li>ZIP-Datei öffnen und mit <b>Alle extrahieren</b> entpacken.</li>
+    <li>Im entpackten Ordner <b>Einrichten.cmd</b> doppelklicken. Meldet Windows „Der Computer wurde durch Windows geschützt“: <b>Weitere Informationen › Trotzdem ausführen</b>.</li>
+    <li>Im AppStore einmal <b>Jetzt einrichten</b> wählen (ca. 4–5 GB, 10–30 Minuten). Danach Apps installieren.</li>
+  </ol>
+  <p><a href="windows.html">Ausführliche Anleitung</a></p>
+  <button type="button" class="schliessen laden">Verstanden</button>
+</dialog>
+<script src="assets/app.js?v=7"></script>
 <script>(function(){var j=new Date().getFullYear();document.querySelectorAll('.jahr').forEach(function(e){e.textContent=j});document.querySelectorAll('.stand').forEach(function(e){if(Date.now()-new Date(e.dataset.datum)>60*864e5)e.hidden=true})})()</script>
 </body></html>

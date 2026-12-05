@@ -124,8 +124,24 @@
   // ---------- AppStore ----------
   const storeOrdner = kinder('').find(o => o.toLowerCase() === STORE.toLowerCase());
   const store = storeOrdner ? app(storeOrdner, 'Start', -1, 1) : null;
+  // AppStore für Windows (windows/version.json) – nur am Computer angeboten, das Handy-Angebot bleibt unverändert
+  const winFeld = w => {
+    if (!w || !w.datei) return '';
+    const istWin = /Windows/i.test(navigator.userAgent);
+    return `<div class="win-feld">
+      <strong>Oder direkt hier am PC: RuToSo AppStore für Windows</strong>
+      <p>${istWin
+        ? 'Die Apps laufen dann auch auf deinem Windows-PC, jede in ihrem eigenen Fenster, mit Startmenü-Eintrag und automatischen Updates.'
+        : 'Den AppStore gibt es auch für Windows 10 und 11. Die Apps laufen dort jeweils in einem eigenen Fenster.'}</p>
+      <div class="win-aktion">
+        <a class="laden win-laden" href="windows/${esc(encodeURIComponent(w.datei))}" download>AppStore für Windows herunterladen</a>
+        <span class="version">Version ${esc(w.version)}${w.groesse ? ' · ' + (w.groesse < 1048576 ? Math.max(1, Math.round(w.groesse / 1024)) + ' KB' : mb(w.groesse)) : ''} · die Einrichtung lädt später ca. 4–5 GB · <a href="windows.html">So geht's</a></span>
+      </div>
+    </div>`;
+  };
   if (store) {
-    const [b, n, min] = await Promise.all([text(store.besch), text(store.neu), text(store.android)]);
+    const [b, n, min, win] = await Promise.all([text(store.besch), text(store.neu), text(store.android),
+      pc ? fetch('windows/version.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null) : null]);
     const datei = esc(url(store.apk.pfad));
     haupt.innerHTML = `${bild(store.icon)}
       <div><h2>${store.seiteUrl ? `<a href="${esc(store.seiteUrl)}">${esc(STORE_NAME)}</a>` : esc(STORE_NAME)}</h2><p>${esc(b)}</p></div>
@@ -137,6 +153,7 @@
         <span class="version">Version ${esc(store.apk.v.join('.'))}${store.apk.groesse ? ' · ' + mb(store.apk.groesse) : ''}</span>
         ${apple || pc ? '' : '<a href="anleitung.html">So installierst du ihn</a>'}
         ${apple ? '' : zuAlt(min) + netz(store.apk.groesse)}
+        ${pc ? winFeld(win) : ''}
       </div>
       <div style="grid-column:1/-1">${pruefen(store.apk)}${neu(n)}</div>`;
   } else {
@@ -177,10 +194,18 @@
     document.addEventListener('click', e => {
       const a = e.target.closest('a.laden, a.pc-laden');
       if (!a) return;
+      if (a.classList.contains('win-laden')) {
+        const wh = document.getElementById('winhilfe');
+        if (wh) setTimeout(() => { if (typeof wh.showModal === 'function') wh.showModal(); else wh.setAttribute('open', ''); }, 600);
+        return;
+      }
       const name = a.closest('.zeile')?.querySelector('h3')?.firstChild?.textContent?.trim() || STORE_NAME;
       hilfe.querySelector('.app-name').textContent = name;
       setTimeout(() => { if (typeof hilfe.showModal === 'function') hilfe.showModal(); else hilfe.setAttribute('open', ''); }, 600);
     });
-    hilfe.querySelector('.schliessen').addEventListener('click', () => hilfe.close ? hilfe.close() : hilfe.removeAttribute('open'));
+    document.querySelectorAll('dialog.hilfe .schliessen').forEach(k => k.addEventListener('click', () => {
+      const d = k.closest('dialog');
+      if (d.close) d.close(); else d.removeAttribute('open');
+    }));
   }
 })();

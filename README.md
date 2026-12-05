@@ -59,3 +59,20 @@ Von Hand neu erzeugen: im Reiter **Actions** „App-Liste aktualisieren“ → *
 Jede App mit einer `index.html` im Ordner bekommt eine eigene Seite, z. B. apps.rutoso.de/apps/Main/Norrsken/.
 Die Datei ist überall gleich: einfach aus einem anderen App-Ordner kopieren. Name, Symbol, Beschreibung, Download und Neuigkeiten liest sie selbst aus dem Ordner.
 Kurzadresse auf rutoso.de (z. B. rutoso.de/app/Norrsken) gibt es im Repo rutoso-start im Ordner `app/`.
+
+## AppStore für Windows (`windows/`)
+
+Liegt bewusst **nicht** unter `apps/`, damit er nicht in App-Liste, `apps.json` und Android-AppStore auftaucht.
+
+```
+windows/
+├── RuToSo-AppStore-Windows-1.2.0.zip   ← Download (Startseite am PC, windows.html)
+└── version.json                        ← Version, Dateiname, SHA-256, Größe, Neuigkeiten
+```
+
+Die Startseite zeigt am PC unter dem QR-Code zusätzlich „AppStore für Windows herunterladen“ (aus `version.json`).
+Der Windows-AppStore liest beim Start `version.json` und bietet bei höherer Version „Jetzt aktualisieren“ an
+(lädt die ZIP, prüft SHA-256, ersetzt seine Programmdateien).
+
+**Neue Version veröffentlichen:** neue ZIP hochladen, in `version.json` `version`, `datei`, `sha256`, `groesse`,
+`datum` und `neuigkeiten` anpassen. Ältere ZIPs können danach weg.

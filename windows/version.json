@@ -1,0 +1,13 @@
+{
+  "version": "1.2.0",
+  "datei": "RuToSo-AppStore-Windows-1.2.0.zip",
+  "sha256": "68f0ea58f4b4ddab90fda4edf8c99ea9d57e09668a2842961b4e91788086b87c",
+  "groesse": 42306,
+  "datum": "2026-12-05",
+  "system": "Windows 10 und 11 (64 Bit)",
+  "neuigkeiten": [
+    "Aktualisiert sich jetzt selbst – neue Versionen kommen direkt im AppStore an",
+    "Private Apps: Zugang per Schlüssel-QR-Code (Bild, Screenshot oder Zwischenablage)",
+    "QR-Leser erkennt Codes jetzt auch auf Fotos und Bildschirmfotos besser"
+  ]
+}

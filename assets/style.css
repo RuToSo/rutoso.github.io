@@ -128,3 +128,8 @@ details pre{white-space:pre-wrap;font:inherit;margin:.5rem 0 0;color:var(--text)
 .haupt p.beschreibung{grid-column:1/-1;margin:0;color:var(--text);max-width:42rem;white-space:pre-line}
 .teilen{font:inherit;background:none;border:1px solid var(--linie);color:var(--blau-tief,var(--blau));border-radius:.6rem;padding:.45rem .9rem;cursor:pointer}
 .teilen:hover,.teilen:focus-visible{border-color:var(--blau);outline:none}
+/* AppStore für Windows (nur am PC) */
+.win-feld{flex-basis:100%;border-top:1px solid var(--linie);padding-top:1rem;margin-top:.25rem}
+.win-feld p{margin:.25rem 0 .7rem;max-width:36rem}
+.win-aktion{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;align-items:center}
+.haupt .win-feld .laden{font-size:.95rem;padding:.7rem 1.1rem}
