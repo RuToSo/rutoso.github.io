@@ -1,3 +1,11 @@
+## 2.2.0 – 08.12.2026
+- Neu: Neues RuToSo-Design mit Start-Bildschirm und Ladeanimation
+- Neu: Darstellung Hell, Dunkel oder wie das Gerät, dazu Material You (ab Android 12)
+- Neu: Schriftgröße in den Einstellungen – große Systemschrift wird auf höchstens 120 % begrenzt
+- Neu: Kleines Synchronisieren-Symbol auf jeder Seite (der große Knopf auf der Startseite bleibt)
+- Verbessert: Bei großer Schrift rutscht der Knopf unter den App-Namen, Namen werden nicht mehr abgeschnitten
+- Behoben: Neue Apps und Updates werden nur noch einmal gemeldet, nicht bei jeder Prüfung erneut
+
 ## 2.1.1 – 17.11.2026
 - Verbessert: Ist ein verbundenes Repo beim Abgleich kurz nicht erreichbar, bleiben seine Apps sichtbar
 - Verbessert: Gilt auch für die tägliche Prüfung im Hintergrund; bei gesperrtem Schlüssel verschwinden die Apps wie bisher
