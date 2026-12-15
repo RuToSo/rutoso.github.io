@@ -1,0 +1,11 @@
+# apps.rutoso.de soll nicht in Suchmaschinen erscheinen.
+# HTML-Seiten bleiben erreichbar, damit Suchmaschinen das „noindex“ darin lesen können.
+# Dateien ohne eigenes „noindex“ (APKs, Downloads, Bilder, Daten) werden gesperrt.
+User-agent: *
+Disallow: /*.apk$
+Disallow: /*.zip$
+Disallow: /*.json$
+Disallow: /*.txt$
+Disallow: /*.png$
+Disallow: /*.svg$
+Allow: /

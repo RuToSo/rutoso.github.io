@@ -1,0 +1,2 @@
+# Commits, die nur Technik geändert haben (Meta-Beschreibung, Cache-Nummer) und das Stand-Datum nicht verschieben sollen.
+0b94492  # 30.11.2026 Meta-Beschreibungen
