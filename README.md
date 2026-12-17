@@ -76,3 +76,18 @@ Der Windows-AppStore liest beim Start `version.json` und bietet bei höherer Ver
 
 **Neue Version veröffentlichen:** neue ZIP hochladen, in `version.json` `version`, `datei`, `sha256`, `groesse`,
 `datum` und `neuigkeiten` anpassen. Ältere ZIPs können danach weg.
+
+## Fjärrvy für Windows (`windows/fjaerrvy/`)
+
+Remotedesktop-Verwaltung für Windows, eigene Seite unter apps.rutoso.de/windows/fjaerrvy/ (Kurzadresse rutoso.de/app/Fjaerrvy).
+
+```
+windows/fjaerrvy/
+├── Fjaerrvy-1.0.0.exe   ← Download (einzelne .exe, .NET Framework 4.8)
+├── version.json         ← Version, Dateiname, SHA-256, Größe; die App fragt sie bei „Nach Updates suchen“ ab
+├── icon.png
+└── index.html           ← Download-Seite
+```
+
+**Neue Version veröffentlichen:** neue .exe hochladen, in `version.json` `version`, `datei`, `sha256`, `groesse`,
+`datum` und `neuigkeiten` anpassen. Ältere .exe-Dateien danach löschen.

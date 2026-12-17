@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "datei": "Fjaerrvy-1.0.0.exe",
+  "sha256": "a7f7d30d5415c5d0b1b425d93e703fa0d5c10b7eaf98528b2bb1b6b647eee800",
+  "groesse": 256512,
+  "datum": "2026-12-17",
+  "system": "Windows 10 (ab Version 1903) und Windows 11",
+  "neuigkeiten": [
+    "Erste Version",
+    "Remotedesktop-Verbindungen in der App oder im eigenen Fenster",
+    "Webseiten mit gespeicherten Zugangsdaten",
+    "Verschlüsselter Tresor mit optionalem Hauptkennwort",
+    "Zwei Designs: RuToSo und Linux-Standard",
+    "Import und Export: .rdm, .rdp, .csv und Fjärrvy-Sicherung"
+  ]
+}

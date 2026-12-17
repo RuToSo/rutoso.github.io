@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fjärrvy für Windows – RuToSo</title>
+<meta name="description" content="Fjärrvy for Windows by RuToSo: Remotedesktop-Verbindungen und Webseiten mit verschlüsseltem Tresor verwalten.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.schritte h3{margin:1.5rem 0 .4rem;font-size:1.1rem}
+.schritte code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:.9em;background:var(--flaeche);border:1px solid var(--linie);border-radius:.3rem;padding:.05rem .3rem;word-break:break-all}
+.sprung{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0 0 1.25rem}
+.sprung a{font-weight:600;text-decoration:none}
+.teil{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--linie)}
+.download{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;background:var(--flaeche);border:1px solid var(--linie);border-radius:1rem;padding:1.15rem 1.25rem;margin:0 0 1.5rem}
+.download .laden{margin:0;font-size:1.05rem;padding:.85rem 1.4rem}
+.download .info{color:var(--leise);font-size:.9rem}
+.pruef{font-size:.85rem;color:var(--leise)}
+</style>
+</head>
+<body>
+<header class="kopf"><a class="zur-hauptseite" href="https://rutoso.de">← rutoso.de</a><div class="kopf-inhalt">
+  <img src="icon.png" alt="Fjärrvy">
+  <div><h1>Fjärrvy</h1><p>Fjärrvy for Windows by RuToSo – Remotedesktop-Verbindungen und Webseiten an einem Ort, mit verschlüsseltem Tresor für deine Zugangsdaten.</p></div>
+</div></header>
+<main class="schritte">
+  <div class="download">
+    <a id="dl" class="laden" href="Fjaerrvy-1.0.0.exe" download>Fjärrvy herunterladen</a>
+    <div class="info"><span id="dl-info">Version 1.0.0 · 251 KB · Windows 10 (ab 1903) und 11</span><br>Kostenlos, ohne Installation, ohne Werbung.</div>
+  </div>
+
+  <nav class="sprung" aria-label="Inhalt">
+    <a href="#starten">Starten</a>
+    <a href="#funktionen">Funktionen</a>
+    <a href="#sicherheit">Sicherheit</a>
+    <a href="#datenschutz">Datenschutz</a>
+    <a href="#hinweise">Lizenz &amp; Hinweise</a>
+    <a href="#entfernen">Entfernen</a>
+  </nav>
+
+  <h2>Voraussetzungen</h2>
+  <ul>
+    <li>Windows 10 ab Version 1903 oder Windows 11</li>
+    <li>.NET Framework 4.8 – ist dort bereits eingebaut, nichts zu installieren</li>
+    <li>Für Remotedesktop: Der Ziel-PC muss Remotedesktop erlauben (Windows Pro, Enterprise oder Server)</li>
+  </ul>
+
+  <h2 id="starten">Starten</h2>
+  <p>Die Datei herunterladen und doppelklicken. Fjärrvy braucht keine Installation und keine Administrator-Rechte. Am besten legst du die Datei vorher an einen festen Ort, zum Beispiel in deinen Ordner <b>Dokumente</b>, und heftest sie an die Taskleiste.</p>
+  <p>Beim ersten Start warnt Windows, weil die Datei aus dem Internet kommt und (noch) kein gekauftes Zertifikat hat:</p>
+  <p class="kasten">Der Computer wurde durch Windows geschützt › Weitere Informationen › Trotzdem ausführen</p>
+  <p>Danach fragt Windows nicht mehr. Beim ersten Start wählst du dein Design (RuToSo oder Linux-Standard) und legst – empfohlen – ein Hauptkennwort fest.</p>
+  <p class="pruef">Datei prüfen: SHA-256 <code id="sha">a7f7d30d5415c5d0b1b425d93e703fa0d5c10b7eaf98528b2bb1b6b647eee800</code><br>In PowerShell: <code>Get-FileHash .\Fjaerrvy-1.0.0.exe</code></p>
+
+  <section class="teil" id="funktionen">
+  <h2>Funktionen</h2>
+  <ul>
+    <li><b>Remotedesktop:</b> Verbindungen per Doppelklick öffnen – als Reiter so groß wie möglich in der App oder im eigenen Fenster, jederzeit umschaltbar. Die Auflösung passt sich der Fenstergröße an. Vollbild, Strg+Alt+Entf und Remotedesktop-Gateway werden unterstützt.</li>
+    <li><b>Webseiten:</b> Adressen mit Zugangsdaten speichern und im Standardbrowser öffnen. Benutzername und Passwort kopierst du per Klick; die Zwischenablage wird danach automatisch geleert.</li>
+    <li><b>Zugangsdaten</b> einmal speichern und für viele Verbindungen nutzen.</li>
+    <li><b>Ordner, Favoriten und Suche</b>, Verbindungen per Ziehen in Ordner verschieben.</li>
+    <li><b>Import und Export:</b> .rdm (Remote Desktop Manager), .rdp – auch mehrere als ZIP –, .csv und die verschlüsselte Fjärrvy-Sicherung.</li>
+    <li><b>Zwei Designs:</b> RuToSo in Blau-Gelb oder schlicht im Linux-Stil, jeweils hell, dunkel oder wie Windows.</li>
+  </ul>
+  </section>
+
+  <section class="teil" id="sicherheit">
+  <h2>Sicherheit</h2>
+  <ul>
+    <li>Alle Verbindungen und Zugangsdaten liegen in einem Tresor, der mit deinem Windows-Konto verschlüsselt ist. Mit Hauptkennwort zusätzlich mit AES-256 (Schlüssel per PBKDF2-SHA256 mit 600.000 Runden).</li>
+    <li>Mit Hauptkennwort sperrt sich Fjärrvy nach einer einstellbaren Zeit ohne Eingabe und wenn du Windows sperrst.</li>
+    <li>Passwörter werden nur nach Eingabe des Hauptkennworts angezeigt – und dann nicht auf Bildschirmfotos oder bei Bildschirmübertragung.</li>
+    <li>Kopierte Passwörter landen nicht im Zwischenablage-Verlauf (Win + V) und nicht in der Cloud-Zwischenablage.</li>
+    <li>Exporte für andere Programme (.rdm, .rdp, .csv) enthalten nie Passwörter. Die Fjärrvy-Sicherung ist immer mit einem Kennwort verschlüsselt.</li>
+    <li>Wichtig: Ein vergessenes Hauptkennwort kann niemand wiederherstellen. Sichere deine Verbindungen regelmäßig über <b>Import &amp; Export</b>.</li>
+  </ul>
+  </section>
+
+  <section class="teil" id="datenschutz">
+  <h2>Datenschutz</h2>
+  <p>Fjärrvy sendet keine Daten an mich oder an Dritte und enthält keine Werbung und keine Nutzungsstatistik. Alle Daten bleiben verschlüsselt auf deinem PC (<code>%LOCALAPPDATA%\RuToSo\Fjärrvy</code>). Verbindungen gehen direkt von deinem PC zu den Rechnern und Webseiten, die du selbst einträgst. Nur wenn du in der App auf <b>Nach Updates suchen</b> klickst, ruft sie die Versionsangabe auf dieser Seite ab. Mehr dazu in der <a href="../../datenschutz.html">Datenschutzerklärung</a>.</p>
+  </section>
+
+  <section class="teil" id="hinweise">
+  <h2>Lizenz &amp; Hinweise</h2>
+  <p>Fjärrvy ist kostenlos und darf privat und beruflich genutzt werden. Weitergeben darfst du die Datei nur unverändert und kostenlos; die offizielle Quelle ist diese Seite. Verändern, Zurückentwickeln über das gesetzlich Erlaubte hinaus und Verkaufen sind nicht gestattet.</p>
+  <p>Die Software wird kostenlos und ohne Gewähr bereitgestellt. Ich hafte nur bei Vorsatz und grober Fahrlässigkeit sowie nach den zwingenden gesetzlichen Vorschriften (zum Beispiel Produkthaftungsgesetz, Verletzung von Leben, Körper oder Gesundheit).</p>
+  <p>Fjärrvy nutzt die in Windows eingebaute Remotedesktop-Komponente von Microsoft über ihre dokumentierte Schnittstelle; sie wird nicht mitgeliefert. Windows und Remotedesktop sind Marken der Microsoft Corporation. Remote Desktop Manager ist eine Marke von Devolutions Inc.; Fjärrvy kann dessen .rdm-Dateien zur Zusammenarbeit lesen und schreiben. Fjärrvy steht in keiner Verbindung zu diesen Unternehmen. Fjärrvy enthält keinen Code von Dritten.</p>
+  </section>
+
+  <section class="teil" id="entfernen">
+  <h2>Entfernen</h2>
+  <p>Fjärrvy beenden und die Datei löschen. Deine gespeicherten Daten liegen im Ordner <code>%LOCALAPPDATA%\RuToSo\Fjärrvy</code> – lösche ihn, wenn du alles entfernen willst. Vorher bei Bedarf eine Fjärrvy-Sicherung exportieren.</p>
+  </section>
+</main>
+<footer class="fuss">
+  <span>© <span class="jahr">2026</span> RuToSo<span class="stand" data-datum="2026-12-17"> · Stand: 17.12.2026</span></span>
+  <a href="https://rutoso.de">rutoso.de</a>
+  <a href="../../index.html">Apps</a>
+  <a href="../../windows.html">Für Windows</a>
+  <a href="../../impressum.html">Impressum</a>
+  <a href="../../datenschutz.html">Datenschutz</a>
+  <a href="../../nutzungsbedingungen.html">Nutzungsbedingungen</a>
+</footer>
+<script>(function(){var j=new Date().getFullYear();document.querySelectorAll('.jahr').forEach(function(e){e.textContent=j});document.querySelectorAll('.stand').forEach(function(e){if(Date.now()-new Date(e.dataset.datum)>60*864e5)e.hidden=true})})()</script>
+<script>fetch('version.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(w){if(!w||!w.datei)return;var a=document.getElementById('dl');a.href=encodeURIComponent(w.datei);document.getElementById('dl-info').textContent='Version '+w.version+' · '+Math.round(w.groesse/1024)+' KB · '+(w.system||'Windows 10 und 11');if(w.sha256)document.getElementById('sha').textContent=w.sha256}).catch(function(){})</script>
+</body></html>
