@@ -135,7 +135,7 @@
         : 'Den AppStore gibt es auch für Windows 10 und 11. Die Apps laufen dort jeweils in einem eigenen Fenster.'}</p>
       <div class="win-aktion">
         <a class="laden win-laden" href="windows/${esc(encodeURIComponent(w.datei))}" download>AppStore für Windows herunterladen</a>
-        <span class="version">Version ${esc(w.version)}${w.groesse ? ' · ' + (w.groesse < 1048576 ? Math.max(1, Math.round(w.groesse / 1024)) + ' KB' : mb(w.groesse)) : ''} · die Einrichtung lädt später ca. 4–5 GB · <a href="windows.html">So geht's</a></span>
+        <span class="version">Version ${esc(w.version)}${w.groesse ? ' · ' + (w.groesse < 1048576 ? Math.max(1, Math.round(w.groesse / 1024)) + ' KB' : mb(w.groesse)) : ''} · die Einrichtung lädt später ca. 4–5 GB · <a href="windows/appstore/">So geht's</a></span>
       </div>
     </div>`;
   };
