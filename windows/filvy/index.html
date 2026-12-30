@@ -28,14 +28,14 @@
 </div></header>
 <main class="schritte">
   <div class="download">
-    <a id="dl" class="laden" href="Filvy-1.1.0.exe" download>Filvy herunterladen</a>
-    <div class="info"><span id="dl-info">Version 1.1.0 · 2,5 MB · Windows 10 (ab 1903) und 11, 64-Bit</span><br>Kostenlos, ohne Installation, ohne Werbung.</div>
+    <a id="dl" class="laden" href="Filvy-1.2.0.exe" download>Filvy herunterladen</a>
+    <div class="info"><span id="dl-info">Version 1.2.0 · 6,4 MB · Windows 10 (ab 1903) und 11, 64-Bit</span><br>Kostenlos, ohne Installation, ohne Werbung.</div>
   </div>
 
   <nav class="sprung" aria-label="Inhalt">
     <a href="#starten">Starten</a>
     <a href="#funktionen">Funktionen</a>
-    <a href="#verbinden">GitHub &amp; Handy</a>
+    <a href="#verbinden">GitHub, Server &amp; Handy</a>
     <a href="#datenschutz">Datenschutz</a>
     <a href="#hinweise">Lizenz &amp; Hinweise</a>
     <a href="#entfernen">Entfernen</a>
@@ -52,42 +52,50 @@
   <p class="kasten">Der Computer wurde durch Windows geschützt › Weitere Informationen › Trotzdem ausführen</p>
   <p>Der Windows-Explorer bleibt unverändert. Wenn du magst, stellst du Filvy unter <b>Einstellungen › Windows</b> als Standard für Ordner und für Win + E ein. Das gilt nur für dein Benutzerkonto und lässt sich dort jederzeit zurückstellen.</p>
   <p>Filvy ist neu. Probiere es am besten zuerst mit einem Testordner aus und sichere wichtige Dateien wie gewohnt.</p>
-  <p class="pruef">Datei prüfen: SHA-256 <code id="sha">5fc3f6a765f52b8713c320dcd6fd4310a3cf2b9cd34505f4e10636525f5b88a3</code><br>In PowerShell: <code>Get-FileHash .\Filvy-1.1.0.exe</code></p>
+  <p class="pruef">Datei prüfen: SHA-256 <code id="sha">e5d1512f35d2ed18e680cacc360e010207701fcd4929f81fc5954fa46de88a1f</code><br>In PowerShell: <code>Get-FileHash .\Filvy-1.2.0.exe</code></p>
 
   <section class="teil" id="funktionen">
   <h2>Funktionen</h2>
   <ul>
     <li><b>Vertraut:</b> Navigation links, Adressleiste und Suche oben, dieselben Tastenkürzel. Dazu Tabs, die sich in ein eigenes Fenster ziehen lassen.</li>
-    <li><b>Sofort-Suche:</b> Treffer schon beim Tippen, mit Filtern nach Art, Größe, Datum und Textinhalt. Suchen lassen sich speichern.</li>
+    <li><b>Sofort-Suche:</b> Treffer schon beim Tippen, mit Filtern nach Art, Größe, Datum und Textinhalt, auch in PDF- und Office-Dateien. Suchen lassen sich speichern.</li>
     <li><b>Schnellbefehl (Strg + K):</b> Ordner oder Befehl tippen und direkt dort sein.</li>
     <li><b>Geteilte Ansicht (F8):</b> zwei Ordner nebeneinander, auch zum Vergleichen und Abgleichen.</li>
-    <li><b>Kopieren:</b> Warteschlange, Pause, eine klare Liste vorhandener Dateien vorab und Rückgängig mit Strg + Z.</li>
-    <li><b>Aufräumen:</b> Speicherbelegung, doppelte Dateien, viele Dateien auf einmal umbenennen, Papierkorb mit Wiederherstellen.</li>
+    <li><b>Kopieren:</b> Warteschlange, Pause, eine klare Liste vorhandener Dateien vorab und Rückgängig mit Strg + Z. Der Verlauf zeigt frühere Vorgänge und macht sie auf Wunsch rückgängig.</li>
+    <li><b>Schnellansicht (Leertaste):</b> Dateien groß ansehen, weiterblättern und Texte gleich dort bearbeiten.</li>
+    <li><b>Ablagekorb (Strg + B):</b> Dateien aus verschiedenen Ordnern sammeln und zusammen kopieren, verschieben oder packen.</li>
+    <li><b>Aufräumen:</b> Speicherbelegung, doppelte Dateien, ähnliche Fotos, eigene Aufräumregeln für Downloads, viele Dateien auf einmal umbenennen, Papierkorb mit Wiederherstellen.</li>
     <li><b>Vorschau:</b> Bilder und Texte, dazu PDF, Office, Musik und Videos, soweit Windows die passende Vorschau mitbringt.</li>
-    <li><b>Extras:</b> ZIP packen und entpacken, 7z und RAR mit Windows 11 oder 7-Zip, Prüfsummen, Farbmarkierungen, Arbeitsbereiche und Git-Status.</li>
+    <li><b>PDF und Bilder:</b> PDF-Seiten zusammenfügen, herausziehen, umsortieren und drehen. Bilder drehen, verkleinern und umwandeln.</li>
+    <li><b>Extras:</b> ZIP packen und entpacken, auch mit Passwort (AES-256), 7z und RAR mit Windows 11 oder 7-Zip, Prüfsummen, Farbmarkierungen, Notizen, Vorlagen, Arbeitsbereiche und Git-Status.</li>
+    <li><b>Anpassen:</b> eigene Tastenkürzel und Befehle, Einstellungen in einer Datei sichern und auf einem anderen PC laden.</li>
     <li><b>Design:</b> RuToSo, Windows-Standard oder eigene Farben, hell, dunkel oder wie Windows.</li>
   </ul>
   </section>
 
   <section class="teil" id="verbinden">
-  <h2>GitHub &amp; Handy</h2>
-  <p>Beides lässt sich unter <b>Einstellungen › GitHub und Handy</b> ein- und ausschalten.</p>
+  <h2>GitHub, Server &amp; Handy</h2>
+  <p>GitHub-Repos und Handys lassen sich unter <b>Einstellungen › GitHub und Handy</b> ein- und ausschalten, Server richtest du unter <b>Einstellungen › Server</b> ein.</p>
   <h3>GitHub-Repos</h3>
   <p>Eingebundene Repos stehen in der Seitenleiste wie ein Laufwerk. Dateien ziehst du einfach hinein; vor jedem Hochladen zeigt Filvy, was passiert, und fragt nach einer kurzen Beschreibung. Dafür brauchst du bei GitHub einen <i>Fine-grained token</i> mit dem Recht <b>Contents: Read and write</b> für genau die gewünschten Repos. Möglich sind Dateien bis 100 MB.</p>
+  <h3>Eigene Server</h3>
+  <p>NAS, Raspberry Pi, Webspace oder Nextcloud erscheinen in der Seitenleiste wie ein Laufwerk, über <b>SFTP</b> (mit Passwort oder Schlüsseldatei) oder <b>WebDAV</b>. Beim ersten Verbinden per SFTP zeigt Filvy den Schlüssel des Servers und warnt später, wenn er sich ändert. Auf dem Server gibt es keinen Papierkorb.</p>
+  <h3>Ans Handy senden</h3>
+  <p>Dateien auswählen, „Ans Handy senden“ wählen und den QR-Code mit der Handykamera scannen. Handy und PC müssen im selben WLAN sein. Beim ersten Mal fragt die Windows-Firewall, dort „Private Netzwerke“ erlauben. Der Link gilt nur, solange das Fenster offen ist; die Übertragung im WLAN ist nicht verschlüsselt.</p>
   <h3>Handys und Kameras</h3>
   <p>Per USB anschließen, entsperren und auf dem Handy „Dateiübertragung“ erlauben. Was sich ändern und löschen lässt, bestimmt das Gerät. Dort gibt es keinen Papierkorb.</p>
   </section>
 
   <section class="teil" id="datenschutz">
   <h2>Datenschutz</h2>
-  <p>Filvy sendet keine Daten an mich und enthält keine Werbung und keine Nutzungsstatistik. Einstellungen bleiben auf deinem PC (<code>%LOCALAPPDATA%\RuToSo\Filvy</code>). Ins Internet geht Filvy nur in zwei Fällen: Wenn du GitHub-Repos einbindest, direkt zu GitHub. Und wenn du nach Updates suchst, zur Versionsangabe auf dieser Seite; die tägliche Suche ist ab Werk aus. Deinen GitHub-Schlüssel speichert Filvy verschlüsselt mit deinem Windows-Konto. Mehr dazu in der <a href="../../datenschutz.html">Datenschutzerklärung</a>.</p>
+  <p>Filvy sendet keine Daten an mich und enthält keine Werbung und keine Nutzungsstatistik. Einstellungen bleiben auf deinem PC (<code>%LOCALAPPDATA%\RuToSo\Filvy</code>). Ins Netz geht Filvy nur in vier Fällen: Wenn du GitHub-Repos einbindest, direkt zu GitHub. Wenn du einen eigenen Server einrichtest, direkt zu diesem Server. Wenn du etwas ans Handy sendest, stellt dein PC die gewählten Dateien in deinem WLAN bereit, solange das Fenster offen ist. Und wenn du nach Updates suchst, zur Versionsangabe auf dieser Seite; die tägliche Suche ist ab Werk aus. GitHub-Schlüssel und Zugangsdaten für Server speichert Filvy verschlüsselt mit deinem Windows-Konto. Verlauf und Notizen bleiben auf deinem PC, den Verlauf kannst du leeren oder ausschalten. Mehr dazu in der <a href="../../datenschutz.html">Datenschutzerklärung</a>.</p>
   </section>
 
   <section class="teil" id="hinweise">
   <h2>Lizenz &amp; Hinweise</h2>
   <p>Filvy ist kostenlos und darf privat und beruflich genutzt werden. Weitergeben darfst du die Datei nur unverändert und kostenlos; die offizielle Quelle ist diese Seite. Verändern, Zurückentwickeln über das gesetzlich Erlaubte hinaus und Verkaufen sind nicht gestattet.</p>
   <p>Die Software wird kostenlos und ohne Gewähr bereitgestellt. Ich hafte nur bei Vorsatz und grober Fahrlässigkeit sowie nach den zwingenden gesetzlichen Vorschriften (zum Beispiel Produkthaftungsgesetz, Verletzung von Leben, Körper oder Gesundheit).</p>
-  <p>Filvy ist ein eigenständiges Programm und enthält keinen Code und keine Symbole von Microsoft. Datei- und Ordnersymbole kommen beim Anzeigen von deinem Windows. Für ZIP-Dateien enthält Filvy die Bibliothek zlib (© 1995–2024 Jean-loup Gailly und Mark Adler, <a href="https://zlib.net/zlib_license.html">zlib-Lizenz</a>). Windows und Office sind Marken der Microsoft Corporation, GitHub ist eine Marke der GitHub, Inc.; 7-Zip stammt von Igor Pavlov und wird nicht mitgeliefert. Filvy steht in keiner Verbindung zu diesen Anbietern.</p>
+  <p>Filvy ist ein eigenständiges Programm und enthält keinen Code und keine Symbole von Microsoft. Datei- und Ordnersymbole kommen beim Anzeigen von deinem Windows. Für ZIP-Dateien enthält Filvy die Bibliothek zlib (© 1995–2024 Jean-loup Gailly und Mark Adler, <a href="https://zlib.net/zlib_license.html">zlib-Lizenz</a>), für SFTP die Bibliotheken libssh2 (<a href="https://libssh2.org/license.html">BSD-Lizenz</a>) und OpenSSL (<a href="https://www.openssl.org/source/license.html">Apache-Lizenz 2.0</a>). Alle Lizenztexte zeigt Filvy unter <b>Einstellungen › Über Filvy › Lizenzen anzeigen</b>. Windows und Office sind Marken der Microsoft Corporation, GitHub ist eine Marke der GitHub, Inc.; 7-Zip stammt von Igor Pavlov und wird nicht mitgeliefert. Filvy steht in keiner Verbindung zu diesen Anbietern.</p>
   </section>
 
   <section class="teil" id="entfernen">

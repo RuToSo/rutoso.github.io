@@ -105,7 +105,7 @@ Datei-Explorer für Windows, eigene Seite unter apps.rutoso.de/windows/filvy/ (K
 
 ```
 windows/filvy/
-├── Filvy-1.1.0.exe      ← Download (einzelne .exe, 64-Bit)
+├── Filvy-1.2.0.exe      ← Download (einzelne .exe, 64-Bit)
 ├── version.json         ← Version, Dateiname, SHA-256, Größe; Filvy lädt damit neue Versionen selbst
 ├── icon.png
 └── index.html           ← Download-Seite
