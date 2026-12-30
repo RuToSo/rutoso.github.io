@@ -1,0 +1,16 @@
+{
+  "version": "1.1.0",
+  "datei": "Filvy-1.1.0.exe",
+  "sha256": "5fc3f6a765f52b8713c320dcd6fd4310a3cf2b9cd34505f4e10636525f5b88a3",
+  "groesse": 2611200,
+  "datum": "2026-12-30",
+  "system": "Windows 10 (ab Version 1903) und Windows 11, 64-Bit",
+  "neuigkeiten": [
+    "Erste veröffentlichte Version",
+    "Tabs, geteilte Ansicht und Suche beim Tippen",
+    "Kopieren mit Warteschlange, Pause und Rückgängig",
+    "Ordner abgleichen, doppelte Dateien finden, Speicherbelegung",
+    "GitHub-Repos und Handys als eigene Orte",
+    "Design und Funktionen in den Einstellungen anpassbar"
+  ]
+}

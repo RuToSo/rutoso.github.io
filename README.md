@@ -91,3 +91,18 @@ windows/fjaerrvy/
 
 **Neue Version veröffentlichen:** neue .exe hochladen, in `version.json` `version`, `datei`, `sha256`, `groesse`,
 `datum` und `neuigkeiten` anpassen. Ältere .exe-Dateien danach löschen.
+
+## Filvy für Windows (`windows/filvy/`)
+
+Datei-Explorer für Windows, eigene Seite unter apps.rutoso.de/windows/filvy/ (Kurzadresse rutoso.de/app/Filvy).
+
+```
+windows/filvy/
+├── Filvy-1.1.0.exe      ← Download (einzelne .exe, 64-Bit)
+├── version.json         ← Version, Dateiname, SHA-256, Größe; Filvy lädt damit neue Versionen selbst
+├── icon.png
+└── index.html           ← Download-Seite
+```
+
+**Neue Version veröffentlichen:** neue .exe hochladen, in `version.json` `version`, `datei`, `sha256`, `groesse`,
+`datum` und `neuigkeiten` anpassen. Ältere .exe-Dateien danach löschen.
