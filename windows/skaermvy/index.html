@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Skärmvy für Windows – RuToSo</title>
+<meta name="description" content="Skärmvy for Windows by RuToSo: Bildschirmfotos aufnehmen, erklären und als Anleitung weitergeben.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.schritte h3{margin:1.5rem 0 .4rem;font-size:1.1rem}
+.schritte code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:.9em;background:var(--flaeche);border:1px solid var(--linie);border-radius:.3rem;padding:.05rem .3rem;word-break:break-all}
+.sprung{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0 0 1.25rem}
+.sprung a{font-weight:600;text-decoration:none}
+.teil{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--linie)}
+.download{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;background:var(--flaeche);border:1px solid var(--linie);border-radius:1rem;padding:1.15rem 1.25rem;margin:0 0 1.5rem}
+.download .laden{margin:0;font-size:1.05rem;padding:.85rem 1.4rem}
+.download .info{color:var(--leise);font-size:.9rem}
+.pruef{font-size:.85rem;color:var(--leise)}
+</style>
+</head>
+<body>
+<header class="kopf"><a class="zur-hauptseite" href="https://rutoso.de">← rutoso.de</a><div class="kopf-inhalt">
+  <img src="icon.png" alt="Skärmvy">
+  <div><h1>Skärmvy</h1><p>Skärmvy for Windows by RuToSo – Bildschirmfotos aufnehmen, erklären und als Anleitung weitergeben.</p></div>
+</div></header>
+<main class="schritte">
+  <div class="download">
+    <a id="dl" class="laden" href="Skaermvy-1.0.0.exe" download>Skärmvy herunterladen</a>
+    <div class="info"><span id="dl-info">Version 1.0.0 · 2,4 MB · Windows 10 (ab 1903) und 11, 64-Bit</span><br>Kostenlos, ohne Installation, ohne Werbung.</div>
+  </div>
+
+  <nav class="sprung" aria-label="Inhalt">
+    <a href="#starten">Starten</a>
+    <a href="#funktionen">Funktionen</a>
+    <a href="#tasten">Tasten</a>
+    <a href="#datenschutz">Datenschutz</a>
+    <a href="#hinweise">Lizenz &amp; Hinweise</a>
+    <a href="#entfernen">Entfernen</a>
+  </nav>
+
+  <h2>Voraussetzungen</h2>
+  <ul>
+    <li>Windows 10 ab Version 1903 oder Windows 11, jeweils 64-Bit</li>
+    <li>Sonst nichts: keine Installation, keine Administrator-Rechte</li>
+  </ul>
+
+  <h2 id="starten">Starten</h2>
+  <p>Die Datei herunterladen und doppelklicken. Beim ersten Start warnt Windows, weil die Datei aus dem Internet kommt und (noch) kein gekauftes Zertifikat hat:</p>
+  <p class="kasten">Der Computer wurde durch Windows geschützt › Weitere Informationen › Trotzdem ausführen</p>
+  <p>Leg die Datei vorher an einen festen Ort, zum Beispiel in <b>Dokumente</b>. Beim ersten Start wählst du, ob die Druck-Taste Skärmvy öffnen und ob es mit Windows starten soll. Beides lässt sich in den Einstellungen jederzeit zurückstellen. Danach wartet Skärmvy still neben der Uhr.</p>
+  <p>Skärmvy ist neu. Wenn etwas hakt, freue ich mich über eine kurze Nachricht.</p>
+  <p class="pruef">Datei prüfen: SHA-256 <code id="sha">a4b94bd6dca5404b3dbffecfdcda029179af862fb47ccde05348ec86f297425a</code><br>In PowerShell: <code>Get-FileHash .\Skaermvy-1.0.0.exe</code></p>
+
+  <section class="teil" id="funktionen">
+  <h2>Funktionen</h2>
+  <ul>
+    <li><b>Aufnehmen:</b> Bereich, Fenster, ganzer Bildschirm, lange Seiten zum Scrollen oder verzögert, zum Beispiel für aufgeklappte Menüs. Das Bild liegt sofort in der Zwischenablage.</li>
+    <li><b>Erklären:</b> nummerierte Schritte, Pfeile, Rahmen, Text, Marker, Fokus und Lupe. Alles bleibt änderbar.</li>
+    <li><b>Unkenntlich machen:</b> verpixeln oder schwärzen. Auf Wunsch sucht Skärmvy im Bild nach E-Mail-Adressen, Telefonnummern und Ähnlichem. Prüfe das Ergebnis vor dem Weitergeben.</li>
+    <li><b>Text holen:</b> Text, Tabellen und QR-Codes aus dem Bild kopieren. Die Texterkennung steckt in Windows und braucht kein Internet.</li>
+    <li><b>Anleitungen:</b> Klicks aufzeichnen, Skärmvy macht daraus eine Schritt-für-Schritt-Anleitung als PDF, Word-Datei, Webseite, Markdown oder einzelne Bilder.</li>
+    <li><b>Anheften:</b> eine Aufnahme bleibt über allen Fenstern stehen, in jeder Größe und Deckkraft.</li>
+    <li><b>Farbe und Abstand:</b> Farbwerte als HEX, RGB oder HSL kopieren und Abstände in Pixeln messen.</li>
+    <li><b>Verlauf:</b> alle Aufnahmen mit Ordnern, Papierkorb und Suche, auch im Text der Bilder.</li>
+    <li><b>Speichern:</b> PNG, JPG oder WebP, mit eigenem Muster für den Dateinamen.</li>
+    <li><b>Design:</b> RuToSo, Windows-Standard oder eigene Farben, hell, dunkel oder wie Windows.</li>
+  </ul>
+  </section>
+
+  <section class="teil" id="tasten">
+  <h2>Tasten</h2>
+  <ul>
+    <li><b>Druck:</b> Bereich aufnehmen</li>
+    <li><b>Umschalt + Druck:</b> letzten Bereich noch einmal</li>
+    <li><b>Alt + Druck:</b> Fenster aufnehmen</li>
+    <li><b>Strg + Druck:</b> ganzer Bildschirm</li>
+    <li><b>Win + Umschalt + T:</b> Text vom Bildschirm holen</li>
+    <li><b>Win + Umschalt + F:</b> Farbe aufnehmen</li>
+    <li><b>Win + Umschalt + A:</b> Anleitung aufzeichnen</li>
+  </ul>
+  <p>Alle Tasten lassen sich unter <b>Einstellungen › Tastenkürzel</b> ändern.</p>
+  </section>
+
+  <section class="teil" id="datenschutz">
+  <h2>Datenschutz</h2>
+  <p>Skärmvy sendet keine Daten an mich und enthält keine Werbung und keine Nutzungsstatistik. Aufnahmen, erkannter Text und Einstellungen bleiben auf deinem PC (<code>%LOCALAPPDATA%\RuToSo\Skärmvy</code>). Den Verlauf kannst du leeren, automatisch aufräumen lassen oder ganz ausschalten. Ins Internet geht Skärmvy nur, wenn du auf „Nach Updates suchen“ klickst, zur Versionsangabe auf dieser Seite. Mehr dazu in der <a href="../../datenschutz.html">Datenschutzerklärung</a>.</p>
+  <p>Verpixeltes und Geschwärztes ist in kopierten und gespeicherten Bildern wirklich weg. Im Verlauf auf deinem PC bleibt das Original erhalten, damit du Änderungen zurücknehmen kannst.</p>
+  </section>
+
+  <section class="teil" id="hinweise">
+  <h2>Lizenz &amp; Hinweise</h2>
+  <p>Skärmvy ist kostenlos und darf privat und beruflich genutzt werden. Weitergeben darfst du die Datei nur unverändert und kostenlos; die offizielle Quelle ist diese Seite. Verändern, Zurückentwickeln über das gesetzlich Erlaubte hinaus und Verkaufen sind nicht gestattet.</p>
+  <p>Achte bei Aufnahmen auf die Rechte anderer, etwa bei fremden Bildern, Texten und persönlichen Daten.</p>
+  <p>Die Software wird kostenlos und ohne Gewähr bereitgestellt. Ich hafte nur bei Vorsatz und grober Fahrlässigkeit sowie nach den zwingenden gesetzlichen Vorschriften (zum Beispiel Produkthaftungsgesetz, Verletzung von Leben, Körper oder Gesundheit).</p>
+  <p>Skärmvy ist ein eigenständiges Programm und enthält keinen Code und keine Symbole von Microsoft. Für WebP-Bilder enthält es die Bibliothek libwebp (© 2010 Google Inc., <a href="https://chromium.googlesource.com/webm/libwebp/+/refs/heads/main/COPYING">BSD-Lizenz</a>); der Lizenztext steht in der App unter <b>Einstellungen › Über und Updates</b>. Windows und Word sind Marken der Microsoft Corporation. Skärmvy steht in keiner Verbindung zu diesen Anbietern.</p>
+  </section>
+
+  <section class="teil" id="entfernen">
+  <h2>Entfernen</h2>
+  <p>Zuerst unter <b>Einstellungen › Tastenkürzel</b> die Haken bei „Druck-Taste gehört Skärmvy“ und „Mit Windows starten“ entfernen. Dann Skärmvy über das Symbol neben der Uhr beenden, die Datei löschen und bei Bedarf den Ordner <code>%LOCALAPPDATA%\RuToSo\Skärmvy</code> entfernen. Darin liegt auch dein Verlauf. Gespeicherte Bilder in deinem Bilder-Ordner bleiben.</p>
+  </section>
+</main>
+<footer class="fuss">
+  <span>© <span class="jahr">2026</span> RuToSo<span class="stand" data-datum="2026-12-30"> · Stand: 30.12.2026</span></span>
+  <a href="https://rutoso.de">rutoso.de</a>
+  <a href="../../index.html">Apps</a>
+  <a href="../">Für Windows</a>
+  <a href="../../impressum.html">Impressum</a>
+  <a href="../../datenschutz.html">Datenschutz</a>
+  <a href="../../nutzungsbedingungen.html">Nutzungsbedingungen</a>
+</footer>
+<script>(function(){var j=new Date().getFullYear();document.querySelectorAll('.jahr').forEach(function(e){e.textContent=j});document.querySelectorAll('.stand').forEach(function(e){if(Date.now()-new Date(e.dataset.datum)>60*864e5)e.hidden=true})})()</script>
+<script>fetch('version.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(w){if(!w||!w.datei)return;var a=document.getElementById('dl');a.href=encodeURIComponent(w.datei);document.getElementById('dl-info').textContent='Version '+w.version+' · '+(w.groesse/1048576).toFixed(1).replace('.',',')+' MB · '+(w.system||'Windows 10 und 11');if(w.sha256)document.getElementById('sha').textContent=w.sha256}).catch(function(){})</script>
+</body></html>

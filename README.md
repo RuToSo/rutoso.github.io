@@ -113,3 +113,18 @@ windows/filvy/
 
 **Neue Version veröffentlichen:** neue .exe hochladen, in `version.json` `version`, `datei`, `sha256`, `groesse`,
 `datum` und `neuigkeiten` anpassen. Ältere .exe-Dateien danach löschen.
+
+## Skärmvy für Windows (`windows/skaermvy/`)
+
+Bildschirmfoto-Werkzeug für Windows, eigene Seite unter apps.rutoso.de/windows/skaermvy/ (Kurzadresse rutoso.de/app/Skaermvy).
+
+```
+windows/skaermvy/
+├── Skaermvy-1.0.0.exe   ← Download (einzelne .exe, 64-Bit)
+├── version.json         ← Version, Dateiname, SHA-256, Größe; Skärmvy lädt damit neue Versionen selbst
+├── icon.png
+└── index.html           ← Download-Seite
+```
+
+**Neue Version veröffentlichen:** neue .exe hochladen, in `version.json` `version`, `datei`, `sha256`, `groesse`,
+`datum`, `neu` (ein Satz, zeigt die App) und `neuigkeiten` (Liste für die Webseite) anpassen. Ältere .exe-Dateien danach löschen.

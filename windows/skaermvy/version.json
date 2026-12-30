@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "datei": "Skaermvy-1.0.0.exe",
+  "sha256": "a4b94bd6dca5404b3dbffecfdcda029179af862fb47ccde05348ec86f297425a",
+  "groesse": 2540544,
+  "datum": "2026-12-30",
+  "system": "Windows 10 (ab Version 1903) und Windows 11, 64-Bit",
+  "neu": "Erste veröffentlichte Version",
+  "neuigkeiten": [
+    "Erste veröffentlichte Version",
+    "Bereich, Fenster, ganzen Bildschirm oder lange Seiten aufnehmen",
+    "Editor mit Schritten, Pfeilen, Verpixeln, Lupe und mehr",
+    "Text aus dem Bild holen, ohne Internet",
+    "Klicks aufzeichnen und als Anleitung speichern (PDF, Word, Webseite)",
+    "Verlauf mit Suche, auch im Text der Bilder"
+  ]
+}
