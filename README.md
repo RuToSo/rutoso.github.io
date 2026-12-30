@@ -60,13 +60,20 @@ Jede App mit einer `index.html` im Ordner bekommt eine eigene Seite, z. B. apps.
 Die Datei ist überall gleich: einfach aus einem anderen App-Ordner kopieren. Name, Symbol, Beschreibung, Download und Neuigkeiten liest sie selbst aus dem Ordner.
 Kurzadresse auf rutoso.de (z. B. rutoso.de/app/Norrsken) gibt es im Repo rutoso-start im Ordner `app/`.
 
+## Windows-Übersicht (`windows/index.html`)
+
+apps.rutoso.de/windows zeigt alle Windows-Programme und den AppStore für Windows. Version, Größe, Download, Neuigkeiten
+und Prüfsumme liest die Seite (`assets/windows.js`) aus der `version.json` im jeweiligen Ordner; bei Updates ist dort nichts zu tun.
+**Neues Programm:** Ordner `windows/<name>/` anlegen und in `windows/index.html` einen `<article>`-Block kopieren.
+`windows.html` leitet nur noch weiter (alte Links), die Anleitung zum AppStore liegt unter `windows/appstore/`.
+
 ## AppStore für Windows (`windows/`)
 
 Liegt bewusst **nicht** unter `apps/`, damit er nicht in App-Liste, `apps.json` und Android-AppStore auftaucht.
 
 ```
 windows/
-├── RuToSo-AppStore-Windows-1.2.0.zip   ← Download (Startseite am PC, windows.html)
+├── RuToSo-AppStore-Windows-1.2.0.zip   ← Download (Startseite am PC, Windows-Übersicht)
 └── version.json                        ← Version, Dateiname, SHA-256, Größe, Neuigkeiten
 ```
 

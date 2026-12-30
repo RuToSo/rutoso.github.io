@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RuToSo für Windows</title>
+<meta name="description" content="Windows-Programme aus eigener Werkstatt und der RuToSo AppStore für Windows. Kostenlos, ohne Werbung, ohne Konto.">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+<style>
+.einzeln{margin-bottom:2.5rem}
+.haupt{margin-bottom:0}
+.zeile p.version{font-size:.85rem;margin-top:.25rem}
+.pruefen code{white-space:normal}
+@media (max-width:30rem){.zeile{flex-wrap:wrap}.zeile .laden{width:100%}.zeile-text{flex-basis:0}}
+</style>
+</head>
+<body>
+<header class="kopf"><a class="zur-hauptseite" href="https://rutoso.de">← rutoso.de</a><div class="kopf-inhalt">
+  <a href="../index.html"><img src="../assets/logo.svg" alt="RuToSo"></a>
+  <div><h1>RuToSo für Windows</h1><p>Windows-Programme aus eigener Werkstatt. Kostenlos, ohne Werbung, ohne Konto.</p></div>
+</div></header>
+<main>
+  <p class="kasten apple-hinweis" id="handy-hinweis" hidden>Diese Programme laufen nur auf Windows-PCs. Fürs Handy gibt es die <a href="../index.html">Android-Apps</a>.</p>
+
+  <section class="einzeln">
+    <h2>Programme</h2>
+    <p class="hinweis">Jedes Programm ist eine einzelne Datei: herunterladen, doppelklicken, fertig. Für Windows 10 (ab Version 1903) und Windows 11.</p>
+
+    <!-- Neues Programm: Block kopieren, data-ordner anpassen. Version, Download, Neuigkeiten und Prüfsumme kommen aus <Ordner>/version.json. -->
+    <article class="zeile" data-ordner="filvy">
+      <img src="filvy/icon.png" alt="">
+      <div class="zeile-text"><h3><a href="filvy/">Filvy</a></h3>
+        <p>Schneller Datei-Explorer in vertrauter Anordnung, mit Tabs, Sofort-Suche und zwei Ordnern nebeneinander.</p></div>
+      <a class="laden" href="filvy/">Laden</a>
+    </article>
+
+    <article class="zeile" data-ordner="fjaerrvy">
+      <img src="fjaerrvy/icon.png" alt="">
+      <div class="zeile-text"><h3><a href="fjaerrvy/">Fjärrvy</a></h3>
+        <p>Remotedesktop-Verbindungen und Webseiten an einem Ort, mit verschlüsseltem Tresor für deine Zugangsdaten.</p></div>
+      <a class="laden" href="fjaerrvy/">Laden</a>
+    </article>
+  </section>
+
+  <section class="haupt" data-ordner="." data-hilfe="winhilfe">
+    <img src="../apps/AppStore/icon.png" alt="">
+    <div><h2><a href="appstore/">AppStore für Windows</a></h2><p>Damit laufen auch meine Android-Apps auf dem PC, jede in ihrem eigenen Fenster, mit Startmenü-Eintrag und automatischen Updates.</p></div>
+    <div class="haupt-aktion">
+      <a class="laden" href="appstore/">AppStore herunterladen</a>
+      <span class="version"><span class="v-info"></span>Die Einrichtung lädt später ca. 4–5 GB · <a href="appstore/">So geht's</a></span>
+    </div>
+    <div class="mehr" style="grid-column:1/-1"></div>
+  </section>
+</main>
+<footer class="fuss">
+  <span>© <span class="jahr">2026</span> RuToSo<span class="stand" data-datum="2026-12-30"> · Stand: 30.12.2026</span></span>
+  <a href="https://rutoso.de">rutoso.de</a>
+  <a href="../index.html">Apps</a>
+  <a href="./">Für Windows</a>
+  <a href="../impressum.html">Impressum</a>
+  <a href="../datenschutz.html">Datenschutz</a>
+  <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a>
+</footer>
+<dialog id="exehilfe" class="hilfe" aria-labelledby="exehilfe-titel">
+  <h2 id="exehilfe-titel">So geht es weiter mit <span class="app-name">dem Programm</span></h2>
+  <ol>
+    <li>Warte, bis der Download fertig ist, und lege die Datei an einen festen Ort, zum Beispiel in <b>Dokumente</b>.</li>
+    <li>Datei doppelklicken. Eine Installation gibt es nicht.</li>
+    <li>Beim ersten Start warnt Windows, weil die Datei aus dem Internet kommt und kein gekauftes Zertifikat hat:</li>
+  </ol>
+  <p class="kasten">Der Computer wurde durch Windows geschützt › Weitere Informationen › Trotzdem ausführen</p>
+  <p><a class="app-link" href="./">Mehr zum Programm</a></p>
+  <button type="button" class="schliessen laden">Verstanden</button>
+</dialog>
+<dialog id="winhilfe" class="hilfe" aria-labelledby="winhilfe-titel">
+  <h2 id="winhilfe-titel">So geht es weiter mit dem AppStore für Windows</h2>
+  <ol>
+    <li>ZIP-Datei öffnen und mit <b>Alle extrahieren</b> entpacken.</li>
+    <li>Im entpackten Ordner <b>Einrichten.cmd</b> doppelklicken. Meldet Windows „Der Computer wurde durch Windows geschützt“: <b>Weitere Informationen › Trotzdem ausführen</b>.</li>
+    <li>Im AppStore einmal <b>Jetzt einrichten</b> wählen (ca. 4–5 GB, 10–30 Minuten). Danach Apps installieren.</li>
+  </ol>
+  <p><a href="appstore/">Ausführliche Anleitung</a></p>
+  <button type="button" class="schliessen laden">Verstanden</button>
+</dialog>
+<script src="../assets/windows.js?v=1"></script>
+<script>(function(){var j=new Date().getFullYear();document.querySelectorAll('.jahr').forEach(function(e){e.textContent=j});document.querySelectorAll('.stand').forEach(function(e){if(Date.now()-new Date(e.dataset.datum)>60*864e5)e.hidden=true})})()</script>
+</body></html>
