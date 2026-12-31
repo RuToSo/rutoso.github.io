@@ -1,14 +1,16 @@
 {
-  "version": "1.4.0",
-  "datei": "Hyllvy-1.4.0.exe",
-  "sha256": "d37545a7863f6dc1170d19afb756c363c02bb702d9c493d8d61cde545c0f8b53",
-  "groesse": 11036672,
+  "version": "1.6.0",
+  "datei": "Hyllvy-1.6.0.exe",
+  "sha256": "4c5631eeb0b3030310ab564dc67c09f2e4a7c5b7747557b2384f1b0093e6cdd1",
+  "groesse": 12486144,
   "datum": "2026-12-31",
   "system": "Windows 10 (ab Version 1903) und Windows 11, 64-Bit",
   "neuigkeiten": [
-    "Win + E öffnet Hyllvy jetzt über einen kleinen Helfer im Hintergrund, auch wenn Windows die Einstellung nicht beachtet",
-    "PDF-Werkzeug mit Vorschau: schwärzen, abdecken, markieren, Text, Stift, Rahmen, Bilder und Unterschrift einfügen",
-    "Text, E-Mail-Adressen, IBANs und Telefonnummern im ganzen PDF suchen und schwärzen",
-    "PDF: Seitenzahlen, Wasserzeichen, leere Seiten, mit Passwort speichern, als Bilder oder Text speichern"
+    "Neu: Editor wie in Windows 11, mit Tabs, gemerkten Texten, einfacher Formatierung und Speichern als Word, OpenDocument, PDF, Markdown oder mit eigener Endung",
+    "Neu: USB-Meister für startfähige Sticks mit Windows oder Linux, auch mehrere Systeme auf einem Stick",
+    "USB-Meister: Sticks auf Fehler und gefälschte Größe prüfen, als Abbild sichern und wieder normal formatieren",
+    "USB-Meister: Schritt für Schritt ein zweites System neben Windows einrichten (Dual Boot)",
+    "Dateilisten als Text oder Excel, leere Ordner finden, Fotos nach Aufnahmedatum sortieren, Standort aus Fotos entfernen",
+    "Große Dateien zerlegen und zusammensetzen, Texte vergleichen, Diashow, Drucken und Fortschritt in der Taskleiste"
   ]
 }
