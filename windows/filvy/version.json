@@ -1,16 +1,12 @@
 {
-  "version": "1.2.0",
-  "datei": "Filvy-1.2.0.exe",
-  "sha256": "e5d1512f35d2ed18e680cacc360e010207701fcd4929f81fc5954fa46de88a1f",
-  "groesse": 6755840,
-  "datum": "2026-12-30",
+  "version": "1.3.0",
+  "datei": "Hyllvy-1.3.0.exe",
+  "sha256": "affb6505ce5f3a3dbafb65e4c98cb749ec14d26a8884506e07c19f59a28fb760",
+  "groesse": 6767616,
+  "datum": "2026-12-31",
   "system": "Windows 10 (ab Version 1903) und Windows 11, 64-Bit",
   "neuigkeiten": [
-    "Schnellansicht mit der Leertaste, Texte gleich dort bearbeiten",
-    "Eigene Server als Laufwerk (SFTP und WebDAV), Dateien per QR-Code ans Handy",
-    "PDF-Werkzeuge, Bilder drehen, verkleinern und umwandeln, ähnliche Fotos finden",
-    "Ablagekorb, Notizen, Verlauf mit Rückgängig, Aufräumregeln, Vorlagen",
-    "ZIP mit Passwort, Suche in PDF- und Office-Dateien",
-    "Eigene Tastenkürzel und Befehle, Einstellungen sichern und laden"
+    "Neuer Name: Filvy heißt jetzt Hyllvy",
+    "Einstellungen, Zugangsdaten und Notizen aus Filvy werden beim ersten Start übernommen"
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "version": "1.3.0",
+  "datei": "Hyllvy-1.3.0.exe",
+  "sha256": "affb6505ce5f3a3dbafb65e4c98cb749ec14d26a8884506e07c19f59a28fb760",
+  "groesse": 6767616,
+  "datum": "2026-12-31",
+  "system": "Windows 10 (ab Version 1903) und Windows 11, 64-Bit",
+  "neuigkeiten": [
+    "Neuer Name: Filvy heißt jetzt Hyllvy",
+    "Einstellungen, Zugangsdaten und Notizen aus Filvy werden beim ersten Start übernommen"
+  ]
+}

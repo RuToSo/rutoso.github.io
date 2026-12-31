@@ -99,20 +99,23 @@ windows/fjaerrvy/
 **Neue Version veröffentlichen:** neue .exe hochladen, in `version.json` `version`, `datei`, `sha256`, `groesse`,
 `datum` und `neuigkeiten` anpassen. Ältere .exe-Dateien danach löschen.
 
-## Filvy für Windows (`windows/filvy/`)
+## Hyllvy für Windows (`windows/hyllvy/`)
 
-Datei-Explorer für Windows, eigene Seite unter apps.rutoso.de/windows/filvy/ (Kurzadresse rutoso.de/app/Filvy).
+Datei-Explorer für Windows, eigene Seite unter apps.rutoso.de/windows/hyllvy/ (Kurzadresse rutoso.de/app/Hyllvy).
 
 ```
-windows/filvy/
-├── Filvy-1.2.0.exe      ← Download (einzelne .exe, 64-Bit)
-├── version.json         ← Version, Dateiname, SHA-256, Größe; Filvy lädt damit neue Versionen selbst
+windows/hyllvy/
+├── Hyllvy-1.3.0.exe     ← Download (einzelne .exe, 64-Bit)
+├── version.json         ← Version, Dateiname, SHA-256, Größe; Hyllvy lädt damit neue Versionen selbst
 ├── icon.png
 └── index.html           ← Download-Seite
 ```
 
 **Neue Version veröffentlichen:** neue .exe hochladen, in `version.json` `version`, `datei`, `sha256`, `groesse`,
 `datum` und `neuigkeiten` anpassen. Ältere .exe-Dateien danach löschen.
+
+`windows/filvy/` gehört zum alten Namen (bis 1.2.0): Die Seite leitet weiter, `version.json` und die .exe bringen alte
+Installationen über ihre eigene Update-Suche auf Hyllvy. Nicht löschen; bei neuen Versionen muss dort nichts geändert werden.
 
 ## Skärmvy für Windows (`windows/skaermvy/`)
 
