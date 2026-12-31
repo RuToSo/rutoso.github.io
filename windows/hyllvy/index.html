@@ -28,8 +28,8 @@
 </div></header>
 <main class="schritte">
   <div class="download">
-    <a id="dl" class="laden" href="Hyllvy-1.3.0.exe" download>Hyllvy herunterladen</a>
-    <div class="info"><span id="dl-info">Version 1.3.0 · 6,5 MB · Windows 10 (ab 1903) und 11, 64-Bit</span><br>Kostenlos, ohne Installation, ohne Werbung.</div>
+    <a id="dl" class="laden" href="Hyllvy-1.4.0.exe" download>Hyllvy herunterladen</a>
+    <div class="info"><span id="dl-info">Version 1.4.0 · 10,5 MB · Windows 10 (ab 1903) und 11, 64-Bit</span><br>Kostenlos, ohne Installation, ohne Werbung.</div>
   </div>
 
   <nav class="sprung" aria-label="Inhalt">
@@ -50,10 +50,10 @@
   <h2 id="starten">Starten</h2>
   <p>Die Datei herunterladen und doppelklicken. Beim ersten Start warnt Windows, weil die Datei aus dem Internet kommt und (noch) kein gekauftes Zertifikat hat:</p>
   <p class="kasten">Der Computer wurde durch Windows geschützt › Weitere Informationen › Trotzdem ausführen</p>
-  <p>Der Windows-Explorer bleibt unverändert. Wenn du magst, stellst du Hyllvy unter <b>Einstellungen › Windows</b> als Standard für Ordner und für Win + E ein. Das gilt nur für dein Benutzerkonto und lässt sich dort jederzeit zurückstellen.</p>
+  <p>Der Windows-Explorer bleibt unverändert. Wenn du magst, stellst du Hyllvy unter <b>Einstellungen › Windows</b> als Standard für Ordner und für Win + E ein. Das gilt nur für dein Benutzerkonto und lässt sich dort jederzeit zurückstellen. Für Win + E läuft dann ein kleiner Helfer im Hintergrund, der mit Windows startet.</p>
   <p>Hyllvy ist neu. Probiere es am besten zuerst mit einem Testordner aus und sichere wichtige Dateien wie gewohnt.</p>
   <p><b>Bisher Filvy benutzt?</b> Hyllvy ist dasselbe Programm unter neuem Namen. Beim ersten Start übernimmt es deine Einstellungen und entfernt danach die alten Daten von Filvy.</p>
-  <p class="pruef">Datei prüfen: SHA-256 <code id="sha">affb6505ce5f3a3dbafb65e4c98cb749ec14d26a8884506e07c19f59a28fb760</code><br>In PowerShell: <code>Get-FileHash .\Hyllvy-1.3.0.exe</code></p>
+  <p class="pruef">Datei prüfen: SHA-256 <code id="sha">d37545a7863f6dc1170d19afb756c363c02bb702d9c493d8d61cde545c0f8b53</code><br>In PowerShell: <code>Get-FileHash .\Hyllvy-1.4.0.exe</code></p>
 
   <section class="teil" id="funktionen">
   <h2>Funktionen</h2>
@@ -67,7 +67,8 @@
     <li><b>Ablagekorb (Strg + B):</b> Dateien aus verschiedenen Ordnern sammeln und zusammen kopieren, verschieben oder packen.</li>
     <li><b>Aufräumen:</b> Speicherbelegung, doppelte Dateien, ähnliche Fotos, eigene Aufräumregeln für Downloads, viele Dateien auf einmal umbenennen, Papierkorb mit Wiederherstellen.</li>
     <li><b>Vorschau:</b> Bilder und Texte, dazu PDF, Office, Musik und Videos, soweit Windows die passende Vorschau mitbringt.</li>
-    <li><b>PDF und Bilder:</b> PDF-Seiten zusammenfügen, herausziehen, umsortieren und drehen. Bilder drehen, verkleinern und umwandeln.</li>
+    <li><b>PDF:</b> Seiten mit Vorschau zusammenfügen, herausziehen, umsortieren und drehen. Schwärzen, markieren, Text, Bilder und Unterschrift einfügen, Seitenzahlen, Wasserzeichen und Passwort. Geschwärzte Seiten werden als Bild gespeichert, damit der Inhalt wirklich weg ist; das Original bleibt unverändert.</li>
+    <li><b>Bilder:</b> drehen, verkleinern und umwandeln.</li>
     <li><b>Extras:</b> ZIP packen und entpacken, auch mit Passwort (AES-256), 7z und RAR mit Windows 11 oder 7-Zip, Prüfsummen, Farbmarkierungen, Notizen, Vorlagen, Arbeitsbereiche und Git-Status.</li>
     <li><b>Anpassen:</b> eigene Tastenkürzel und Befehle, Einstellungen in einer Datei sichern und auf einem anderen PC laden.</li>
     <li><b>Design:</b> RuToSo, Windows-Standard oder eigene Farben, hell, dunkel oder wie Windows.</li>
@@ -89,14 +90,14 @@
 
   <section class="teil" id="datenschutz">
   <h2>Datenschutz</h2>
-  <p>Hyllvy sendet keine Daten an mich und enthält keine Werbung und keine Nutzungsstatistik. Einstellungen bleiben auf deinem PC (<code>%LOCALAPPDATA%\RuToSo\Hyllvy</code>). Ins Netz geht Hyllvy nur in vier Fällen: Wenn du GitHub-Repos einbindest, direkt zu GitHub. Wenn du einen eigenen Server einrichtest, direkt zu diesem Server. Wenn du etwas ans Handy sendest, stellt dein PC die gewählten Dateien in deinem WLAN bereit, solange das Fenster offen ist. Und wenn du nach Updates suchst, zur Versionsangabe auf dieser Seite; die tägliche Suche ist ab Werk aus. GitHub-Schlüssel und Zugangsdaten für Server speichert Hyllvy verschlüsselt mit deinem Windows-Konto. Verlauf und Notizen bleiben auf deinem PC, den Verlauf kannst du leeren oder ausschalten. Mehr dazu in der <a href="../../datenschutz.html">Datenschutzerklärung</a>.</p>
+  <p>Hyllvy sendet keine Daten an mich und enthält keine Werbung und keine Nutzungsstatistik. Einstellungen bleiben auf deinem PC (<code>%LOCALAPPDATA%\RuToSo\Hyllvy</code>). Ins Netz geht Hyllvy nur in vier Fällen: Wenn du GitHub-Repos einbindest, direkt zu GitHub. Wenn du einen eigenen Server einrichtest, direkt zu diesem Server. Wenn du etwas ans Handy sendest, stellt dein PC die gewählten Dateien in deinem WLAN bereit, solange das Fenster offen ist. Und wenn du nach Updates suchst, zur Versionsangabe auf dieser Seite; die tägliche Suche ist ab Werk aus. GitHub-Schlüssel und Zugangsdaten für Server speichert Hyllvy verschlüsselt mit deinem Windows-Konto. Der Helfer für Win + E achtet nur auf diese Tastenkombination und speichert und sendet keine Tastatureingaben. Verlauf und Notizen bleiben auf deinem PC, den Verlauf kannst du leeren oder ausschalten. Mehr dazu in der <a href="../../datenschutz.html">Datenschutzerklärung</a>.</p>
   </section>
 
   <section class="teil" id="hinweise">
   <h2>Lizenz &amp; Hinweise</h2>
   <p>Hyllvy ist kostenlos und darf privat und beruflich genutzt werden. Weitergeben darfst du die Datei nur unverändert und kostenlos; die offizielle Quelle ist diese Seite. Verändern, Zurückentwickeln über das gesetzlich Erlaubte hinaus und Verkaufen sind nicht gestattet.</p>
   <p>Die Software wird kostenlos und ohne Gewähr bereitgestellt. Ich hafte nur bei Vorsatz und grober Fahrlässigkeit sowie nach den zwingenden gesetzlichen Vorschriften (zum Beispiel Produkthaftungsgesetz, Verletzung von Leben, Körper oder Gesundheit).</p>
-  <p>Hyllvy ist ein eigenständiges Programm und enthält keinen Code und keine Symbole von Microsoft. Datei- und Ordnersymbole kommen beim Anzeigen von deinem Windows. Für ZIP-Dateien enthält Hyllvy die Bibliothek zlib (© 1995–2024 Jean-loup Gailly und Mark Adler, <a href="https://zlib.net/zlib_license.html">zlib-Lizenz</a>), für SFTP die Bibliotheken libssh2 (<a href="https://libssh2.org/license.html">BSD-Lizenz</a>) und OpenSSL (<a href="https://www.openssl.org/source/license.html">Apache-Lizenz 2.0</a>). Alle Lizenztexte zeigt Hyllvy unter <b>Einstellungen › Über Hyllvy › Lizenzen anzeigen</b>. Windows und Office sind Marken der Microsoft Corporation, GitHub ist eine Marke der GitHub, Inc.; 7-Zip stammt von Igor Pavlov und wird nicht mitgeliefert. Hyllvy steht in keiner Verbindung zu diesen Anbietern.</p>
+  <p>Hyllvy ist ein eigenständiges Programm und enthält keinen Code und keine Symbole von Microsoft. Datei- und Ordnersymbole kommen beim Anzeigen von deinem Windows. Für ZIP-Dateien enthält Hyllvy die Bibliothek zlib (© 1995–2024 Jean-loup Gailly und Mark Adler, <a href="https://zlib.net/zlib_license.html">zlib-Lizenz</a>), für SFTP die Bibliotheken libssh2 (<a href="https://libssh2.org/license.html">BSD-Lizenz</a>) und OpenSSL (<a href="https://www.openssl.org/source/license.html">Apache-Lizenz 2.0</a>), für die PDF-Vorschau die Bibliothek PDFium (<a href="https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE">Lizenz</a>). Alle Lizenztexte zeigt Hyllvy unter <b>Einstellungen › Über Hyllvy › Lizenzen anzeigen</b>. Windows und Office sind Marken der Microsoft Corporation, GitHub ist eine Marke der GitHub, Inc.; 7-Zip stammt von Igor Pavlov und wird nicht mitgeliefert. Hyllvy steht in keiner Verbindung zu diesen Anbietern.</p>
   </section>
 
   <section class="teil" id="entfernen">

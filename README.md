@@ -108,7 +108,7 @@ Datei-Explorer für Windows, eigene Seite unter apps.rutoso.de/windows/hyllvy/ (
 
 ```
 windows/hyllvy/
-├── Hyllvy-1.3.0.exe     ← Download (einzelne .exe, 64-Bit)
+├── Hyllvy-1.4.0.exe     ← Download (einzelne .exe, 64-Bit)
 ├── version.json         ← Version, Dateiname, SHA-256, Größe; Hyllvy lädt damit neue Versionen selbst
 ├── icon.png
 └── index.html           ← Download-Seite
