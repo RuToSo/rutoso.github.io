@@ -73,11 +73,14 @@ Liegt bewusst **nicht** unter `apps/`, damit er nicht in App-Liste, `apps.json` 
 
 ```
 windows/
-├── RuToSo-AppStore-Windows-1.2.0.zip   ← Download (Startseite am PC, Windows-Übersicht)
-└── version.json                        ← Version, Dateiname, SHA-256, Größe, Neuigkeiten
+└── version.json   ← Version, Dateiname, SHA-256, Größe, Neuigkeiten, dazu "pause"
 ```
 
-Die Startseite zeigt am PC unter dem QR-Code zusätzlich „AppStore für Windows herunterladen“ (aus `version.json`).
+**Seit 31.12.2026 pausiert** (Lizenz des Android SDK ungeklärt): ZIP entfernt, `"pause": true` blendet das Angebot auf der
+Startseite aus. `version.json` bleibt liegen, installierte AppStores lesen sie beim Start. Zum Wieder-Anbieten ZIP hochladen,
+`pause` entfernen und Übersicht sowie Anleitung auf den Stand vor der Pause zurückstellen.
+
+Ohne Pause zeigt die Startseite am PC unter dem QR-Code zusätzlich „AppStore für Windows herunterladen“ (aus `version.json`).
 Der Windows-AppStore liest beim Start `version.json` und bietet bei höherer Version „Jetzt aktualisieren“ an
 (lädt die ZIP, prüft SHA-256, ersetzt seine Programmdateien).
 
@@ -123,7 +126,7 @@ Bildschirmfoto-Werkzeug für Windows, eigene Seite unter apps.rutoso.de/windows/
 
 ```
 windows/skaermvy/
-├── Skaermvy-1.0.0.exe   ← Download (einzelne .exe, 64-Bit)
+├── Skaermvy-1.0.1.exe   ← Download (einzelne .exe, 64-Bit)
 ├── version.json         ← Version, Dateiname, SHA-256, Größe; Skärmvy lädt damit neue Versionen selbst
 ├── icon.png
 └── index.html           ← Download-Seite

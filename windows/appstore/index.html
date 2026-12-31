@@ -30,11 +30,12 @@
     <a href="#benutzen">Benutzen</a>
     <a href="#privat">Private Apps</a>
     <a href="#sicherheit">Sicherheit</a>
+    <a href="#hinweise">Lizenz &amp; Hinweise</a>
     <a href="#entfernen">Entfernen</a>
   </nav>
 
   <p>Meine Apps sind für Android gebaut. Der AppStore für Windows richtet dafür auf deinem PC eine eigene, abgeschottete Android-Umgebung ein: den offiziellen Android-Emulator von Google, unsichtbar im Hintergrund. Jede App öffnet sich in ihrem eigenen Fenster, steht im Startmenü und bekommt Updates automatisch.</p>
-  <p id="win-download" class="kasten"><a id="win-link" href="../">AppStore für Windows herunterladen</a></p>
+  <p class="kasten"><b>Der Download ist zurzeit pausiert</b>, bis eine Lizenzfrage zum Android-Emulator geklärt ist. Wer den AppStore schon installiert hat, kann ihn weiter benutzen; die Anleitung gilt unverändert.</p>
 
   <h2>Voraussetzungen</h2>
   <ul>
@@ -88,13 +89,21 @@
   </ul>
   </section>
 
+  <section class="teil" id="hinweise">
+  <h2>Lizenz &amp; Hinweise</h2>
+  <p>Der AppStore für Windows ist kostenlos und darf privat und beruflich genutzt werden. Weitergeben darfst du ihn nur unverändert und kostenlos; die offizielle Quelle ist diese Seite. Verändern, Zurückentwickeln über das gesetzlich Erlaubte hinaus und Verkaufen sind nicht gestattet.</p>
+  <p>Die Software wird kostenlos und ohne Gewähr bereitgestellt. Ich hafte nur bei Vorsatz und grober Fahrlässigkeit sowie nach den zwingenden gesetzlichen Vorschriften (zum Beispiel Produkthaftungsgesetz, Verletzung von Leben, Körper oder Gesundheit).</p>
+  <p>Der AppStore enthält keine fremden Programme. Bei der Einrichtung lädt er sie direkt von den Anbietern, dafür gelten deren Bedingungen: der Android-Emulator und die Android-Werkzeuge von Google (<a href="https://developer.android.com/studio/terms">Lizenzbedingungen des Android SDK</a>), Java von Eclipse Adoptium (<a href="https://openjdk.org/legal/gplv2+ce.html">GPL 2 mit Classpath-Ausnahme</a>) und scrcpy von Genymobile (<a href="https://github.com/Genymobile/scrcpy/blob/master/LICENSE">Apache-Lizenz 2.0</a>).</p>
+  <p>Android und Google sind Marken von Google LLC, Windows ist eine Marke der Microsoft Corporation, Java ist eine Marke von Oracle. Der AppStore steht in keiner Verbindung zu diesen Anbietern und gehört nicht zum App Store von Apple oder zum Microsoft Store.</p>
+  </section>
+
   <section class="teil" id="entfernen">
   <h2>Entfernen</h2>
   <p>Einzelne Apps: im AppStore auf <b>Deinstallieren</b> – oder unter Windows-Einstellungen › Apps › Installierte Apps. Alles zusammen: dort <b>RuToSo AppStore</b> deinstallieren. Dabei werden alle Apps, ihre Daten und die Android-Umgebung gelöscht.</p>
   </section>
 </main>
 <footer class="fuss">
-  <span>© <span class="jahr">2026</span> RuToSo<span class="stand" data-datum="2026-12-30"> · Stand: 30.12.2026</span></span>
+  <span>© <span class="jahr">2026</span> RuToSo<span class="stand" data-datum="2026-12-31"> · Stand: 31.12.2026</span></span>
   <a href="https://rutoso.de">rutoso.de</a>
   <a href="../../index.html">Apps</a>
   <a href="../../neu.html">Neuigkeiten</a>
@@ -105,5 +114,4 @@
   <a href="../../nutzungsbedingungen.html">Nutzungsbedingungen</a>
 </footer>
 <script>(function(){var j=new Date().getFullYear();document.querySelectorAll('.jahr').forEach(function(e){e.textContent=j});document.querySelectorAll('.stand').forEach(function(e){if(Date.now()-new Date(e.dataset.datum)>60*864e5)e.hidden=true})})()</script>
-<script>fetch('../version.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(w){if(!w||!w.datei)return;var a=document.getElementById('win-link');a.href='../'+encodeURIComponent(w.datei);a.setAttribute('download','');a.textContent='AppStore für Windows herunterladen (Version '+w.version+')'}).catch(function(){})</script>
 </body></html>

@@ -126,7 +126,7 @@
   const store = storeOrdner ? app(storeOrdner, 'Start', -1, 1) : null;
   // AppStore für Windows (windows/version.json) – nur am Computer angeboten, das Handy-Angebot bleibt unverändert
   const winFeld = w => {
-    if (!w || !w.datei) return '';
+    if (!w || !w.datei || w.pause) return ''; // pause: Download vorübergehend nicht anbieten
     const istWin = /Windows/i.test(navigator.userAgent);
     return `<div class="win-feld">
       <strong>Oder direkt hier am PC: RuToSo AppStore für Windows</strong>
