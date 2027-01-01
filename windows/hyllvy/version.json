@@ -1,11 +1,13 @@
 {
-  "version": "1.6.0",
-  "datei": "Hyllvy-1.6.0.exe",
-  "sha256": "4c5631eeb0b3030310ab564dc67c09f2e4a7c5b7747557b2384f1b0093e6cdd1",
-  "groesse": 12486144,
-  "datum": "2026-12-31",
+  "version": "1.6.1",
+  "datei": "Hyllvy-1.6.1.exe",
+  "sha256": "9c8c966cd39e4cea015f7ac9374755b8e98006b2cf1fdfcb569f9e53ea350fb7",
+  "groesse": 12511744,
+  "datum": "2027-01-01",
   "system": "Windows 10 (ab Version 1903) und Windows 11, 64-Bit",
   "neuigkeiten": [
+    "Editor direkt im Hyllvy-Fenster, wie ein Ordner und auch in der geteilten Ansicht. Ein Knopf macht daraus wieder ein eigenes Fenster",
+    "Behoben: Symbole in Leiste und Menüs sahen nach einiger Zeit verstümmelt aus",
     "Neu: Editor wie in Windows 11, mit Tabs, gemerkten Texten, einfacher Formatierung und Speichern als Word, OpenDocument, PDF, Markdown oder mit eigener Endung",
     "Neu: USB-Meister für startfähige Sticks mit Windows oder Linux, auch mehrere Systeme auf einem Stick",
     "USB-Meister: Sticks auf Fehler und gefälschte Größe prüfen, als Abbild sichern und wieder normal formatieren",
