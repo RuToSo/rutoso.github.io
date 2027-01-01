@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Länkvy für Windows – RuToSo</title>
+<meta name="description" content="Länkvy for Windows by RuToSo: Nachrichten, Anrufe, Fotos, Dateien und Bildschirm deines Android-Handys am PC, dazu das Handy als Zweitmonitor und Tastenpad.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.schritte h3{margin:1.5rem 0 .4rem;font-size:1.1rem}
+.schritte code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:.9em;background:var(--flaeche);border:1px solid var(--linie);border-radius:.3rem;padding:.05rem .3rem;word-break:break-all}
+.sprung{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0 0 1.25rem}
+.sprung a{font-weight:600;text-decoration:none}
+.teil{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--linie)}
+.download{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;background:var(--flaeche);border:1px solid var(--linie);border-radius:1rem;padding:1.15rem 1.25rem;margin:0 0 1.5rem}
+.download .laden{margin:0;font-size:1.05rem;padding:.85rem 1.4rem}
+.download .info{color:var(--leise);font-size:.9rem}
+.pruef{font-size:.85rem;color:var(--leise)}
+</style>
+</head>
+<body>
+<header class="kopf"><a class="zur-hauptseite" href="https://rutoso.de">← rutoso.de</a><div class="kopf-inhalt">
+  <img src="icon.png" alt="Länkvy">
+  <div><h1>Länkvy</h1><p>Länkvy for Windows by RuToSo – dein Android-Handy am PC, ohne Konto und ohne Cloud.</p></div>
+</div></header>
+<main class="schritte">
+  <div class="download">
+    <a id="dl" class="laden" href="Laenkvy-1.1.0.exe" download>Für Windows laden</a>
+    <a class="laden" href="https://github.com/RuToSo/laenkvy/raw/main/Main/L%C3%A4nkvy/Laenkvy-1.1.0.apk">Für Android laden</a>
+    <div class="info"><span id="dl-info">Version 1.1.0 · 0,4 MB · Windows 10 (ab 1903) und 11, 64-Bit</span><br>Android-App: Version 1.1.0 · 0,2 MB · ab Android 10<br>Kostenlos, ohne Werbung. Du brauchst beide Teile.</div>
+  </div>
+
+  <nav class="sprung" aria-label="Inhalt">
+    <a href="#starten">Starten</a>
+    <a href="#funktionen">Funktionen</a>
+    <a href="#grenzen">Was nicht geht</a>
+    <a href="#datenschutz">Datenschutz</a>
+    <a href="#hinweise">Lizenz &amp; Hinweise</a>
+    <a href="#entfernen">Entfernen</a>
+  </nav>
+
+  <h2>Voraussetzungen</h2>
+  <ul>
+    <li>Windows 10 ab Version 1903 oder Windows 11, jeweils 64-Bit</li>
+    <li>Ein Handy mit Android 10 oder neuer</li>
+    <li>PC und Handy im selben WLAN oder der PC im Hotspot des Handys</li>
+  </ul>
+
+  <h2 id="starten">Starten</h2>
+  <h3>1. Am PC</h3>
+  <p>Die Windows-Datei herunterladen und doppelklicken. Beim ersten Start warnt Windows, weil die Datei aus dem Internet kommt und (noch) kein gekauftes Zertifikat hat:</p>
+  <p class="kasten">Der Computer wurde durch Windows geschützt › Weitere Informationen › Trotzdem ausführen</p>
+  <h3>2. Am Handy</h3>
+  <p>Diese Seite am Handy öffnen, die Android-App laden und installieren. Wähle unter <b>Freigaben</b>, was am PC erscheinen soll. Zeigt Android „Eingeschränkte Einstellung“, öffne die App-Info von Länkvy, tippe oben rechts auf die drei Punkte und dann auf <b>Eingeschränkte Einstellungen zulassen</b>.</p>
+  <p><b>Mit Updates über den RuToSo-AppStore:</b> dort unter <b>Einstellungen › Quellen › Weitere Quelle verbinden</b> <code>RuToSo/laenkvy</code> eintragen. Länkvy erscheint dann in der App-Liste und meldet neue Versionen.</p>
+  <h3>3. Koppeln</h3>
+  <p>Am Handy auf <b>PC koppeln</b> tippen, am PC auf <b>Handy koppeln</b> klicken und dein Handy auswählen. Vergleiche den Code auf beiden Geräten und bestätige ihn nur, wenn er gleich ist.</p>
+  <p>Länkvy ist neu. Wenn etwas hakt, freue ich mich über eine kurze Nachricht.</p>
+  <p class="pruef">Windows-Datei prüfen: SHA-256 <code id="sha">bc168964f75982ae8a9fa59a7d06249a061c4e61a910ab6363ff16018c4e581f</code><br>Android-Datei: SHA-256 <code>945c89e58a6a622bdc03fc358ea698d8a963db42910511ebf9f4bc6de6feeed0</code></p>
+
+  <section class="teil" id="funktionen">
+  <h2>Funktionen</h2>
+  <ul>
+    <li><b>Benachrichtigungen:</b> am PC lesen, wegwischen und direkt beantworten, auch in Messengern, die das in Android anbieten.</li>
+    <li><b>SMS:</b> Unterhaltungen lesen, schreiben und Bilder aus MMS ansehen.</li>
+    <li><b>Anrufe:</b> sehen, wer anruft, annehmen, ablehnen, wählen und die Anrufliste ansehen. Gesprochen wird am Handy.</li>
+    <li><b>Fotos und Videos:</b> ansehen, kopieren, speichern und in andere Programme ziehen.</li>
+    <li><b>Dateien:</b> in beide Richtungen kopieren, die Ordner des Handys durchsehen, per Rechtsklick „Senden an“.</li>
+    <li><b>Zwischenablage:</b> Text vom PC ans Handy und mit einem Tipp zurück.</li>
+    <li><b>Bildschirm:</b> das Handy am PC zeigen, mit Ton, und auf Wunsch mit Maus und Tastatur bedienen.</li>
+    <li><b>Zweitmonitor:</b> das Handy zeigt den Bildschirm des PCs oder erweitert ihn, mit Berührung und Zweifinger-Scrollen. Nur zum Erweitern braucht Windows einen Monitortreiber, den Länkvy auf Knopfdruck einrichtet.</li>
+    <li><b>Tastenpad:</b> eigene Tasten am Handy für Tastenkürzel, Programme, Webseiten, Texte und Medien am PC.</li>
+    <li><b>Schnell erreichbar:</b> Akku, Lautlos, Nicht stören, Taschenlampe, Musik und „Handy klingeln lassen“.</li>
+  </ul>
+  </section>
+
+  <section class="teil" id="grenzen">
+  <h2>Was nicht geht</h2>
+  <ul>
+    <li>Telefonieren über Mikrofon und Lautsprecher des PCs. Windows gibt das für andere Programme nicht frei.</li>
+    <li>Kopiertes automatisch vom Handy holen. Android verlangt dafür einen Tipp am Handy.</li>
+    <li>Den Bildschirm ohne Nachfrage zeigen. Android fragt jedes Mal. Inhalte, die Apps schützen, bleiben schwarz.</li>
+    <li>Gruppen-MMS senden. RCS-Chats erscheinen nur als Benachrichtigung.</li>
+    <li>Verbindung über das Internet. Länkvy arbeitet nur im eigenen Netz.</li>
+  </ul>
+  </section>
+
+  <section class="teil" id="datenschutz">
+  <h2>Datenschutz</h2>
+  <p>PC und Handy sprechen direkt miteinander, verschlüsselt und nur nach dem Koppeln mit einem Code. Es gibt kein Konto, keinen Server, keine Werbung und keine Nutzungsstatistik. Das Handy gibt nur weiter, was du dort unter <b>Freigaben</b> einschaltest. Nachrichten und Benachrichtigungen werden am PC nur angezeigt, nicht gespeichert. Gespeichert werden dort Name, Adresse und Schlüssel deines Handys, deine Einstellungen und die Dateien, die du holst. Ins Internet geht die Windows-App nur, wenn du auf „Nach Updates suchen“ oder „Treiber einrichten“ klickst. Der Treiber kommt dabei direkt von GitHub. Mehr dazu in der <a href="../../datenschutz.html">Datenschutzerklärung</a>.</p>
+  </section>
+
+  <section class="teil" id="hinweise">
+  <h2>Lizenz &amp; Hinweise</h2>
+  <p>Länkvy ist kostenlos und darf privat und beruflich genutzt werden. Nutzt du Länkvy beruflich, bist du für den Datenschutz in deinem Betrieb selbst verantwortlich. Weitergeben darfst du die Dateien nur unverändert und kostenlos; die offizielle Quelle ist diese Seite. Verändern, Zurückentwickeln über das gesetzlich Erlaubte hinaus und Verkaufen sind nicht gestattet.</p>
+  <p>Kopple nur Handys, die dir gehören oder deren Besitzer zugestimmt haben. Länkvy zeigt am Handy dauerhaft an, dass es läuft.</p>
+  <p>Die Software wird kostenlos und ohne Gewähr bereitgestellt. Ich hafte nur bei Vorsatz und grober Fahrlässigkeit sowie nach den zwingenden gesetzlichen Vorschriften (zum Beispiel Produkthaftungsgesetz, Verletzung von Leben, Körper oder Gesundheit).</p>
+  <p>Länkvy ist ein eigenständiges Programm und enthält keinen Code und keine Symbole von Microsoft oder Google. Die Android-App nutzt die Kotlin Standard Library (© JetBrains s.r.o., Apache-Lizenz 2.0); der Lizenztext steht in der App unter <b>Einstellungen › Lizenzen</b>. Der Monitortreiber „Virtual Display Driver“ (MIT-Lizenz) ist ein Projekt anderer Entwickler, liegt nicht in Länkvy und wird nur auf deinen Klick von GitHub geladen. Windows ist eine Marke der Microsoft-Unternehmensgruppe, Android eine Marke von Google LLC. Länkvy steht in keiner Verbindung zu diesen Anbietern.</p>
+  </section>
+
+  <section class="teil" id="entfernen">
+  <h2>Entfernen</h2>
+  <p>Hast du den Monitortreiber eingerichtet, entferne ihn zuerst unter <b>Zweitmonitor</b>. Schalte dann am PC unter <b>Einstellungen</b> „Mit Windows starten“ und „Senden an“ ausschalten, Länkvy mit einem Rechtsklick auf das Symbol neben der Uhr beenden, die Datei löschen und bei Bedarf den Ordner <code>%LOCALAPPDATA%\RuToSo\Länkvy</code> entfernen. Am Handy die App wie gewohnt deinstallieren.</p>
+  </section>
+</main>
+<footer class="fuss">
+  <span>© <span class="jahr">2026</span> RuToSo<span class="stand" data-datum="2027-01-01"> · Stand: 01.01.2027</span></span>
+  <a href="https://rutoso.de">rutoso.de</a>
+  <a href="../../index.html">Apps</a>
+  <a href="../">Für Windows</a>
+  <a href="../../impressum.html">Impressum</a>
+  <a href="../../datenschutz.html">Datenschutz</a>
+  <a href="../../nutzungsbedingungen.html">Nutzungsbedingungen</a>
+</footer>
+<script>(function(){var j=new Date().getFullYear();document.querySelectorAll('.jahr').forEach(function(e){e.textContent=j});document.querySelectorAll('.stand').forEach(function(e){if(Date.now()-new Date(e.dataset.datum)>60*864e5)e.hidden=true})})()</script>
+<script>fetch('version.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(w){if(!w||!w.datei)return;var a=document.getElementById('dl');a.href=encodeURIComponent(w.datei);document.getElementById('dl-info').textContent='Version '+w.version+' · '+(w.groesse/1048576).toFixed(1).replace('.',',')+' MB · '+(w.system||'Windows 10 und 11');if(w.sha256)document.getElementById('sha').textContent=w.sha256}).catch(function(){})</script>
+</body></html>
