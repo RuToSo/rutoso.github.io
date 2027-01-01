@@ -1,14 +1,12 @@
 {
-  "version": "1.1.0",
-  "datei": "Laenkvy-1.1.0.exe",
-  "sha256": "bc168964f75982ae8a9fa59a7d06249a061c4e61a910ab6363ff16018c4e581f",
-  "groesse": 465408,
+  "version": "1.1.1",
+  "datei": "Laenkvy-1.1.1.exe",
+  "sha256": "faf2b895d82f14ce4288a9387ed5d56877155a87d2c1ae522d5646dcbed421bd",
+  "groesse": 474624,
   "datum": "2027-01-01",
   "system": "Windows 10 (ab Version 1903) und Windows 11, 64-Bit",
-  "neu": "Zweitmonitor – das Handy zeigt den Bildschirm des PCs oder erweitert ihn, mit Berührung",
+  "neu": "Der zusätzliche Bildschirm blieb in Windows stehen, obwohl kein Handy verbunden war. Länkvy schaltet ihn jetzt ganz ab und erst beim Start des Zweitmonitors wieder ein",
   "neuigkeiten": [
-    "Zweitmonitor – das Handy zeigt den Bildschirm des PCs oder erweitert ihn, mit Berührung",
-    "Tastenpad – eigene Tasten am Handy für Kürzel, Programme, Webseiten und Texte am PC",
-    "Länkvy und Sidovy sind jetzt eine App, einmal koppeln reicht für alles"
+    "Der zusätzliche Bildschirm blieb in Windows stehen, obwohl kein Handy verbunden war. Länkvy schaltet ihn jetzt ganz ab und erst beim Start des Zweitmonitors wieder ein"
   ]
 }
